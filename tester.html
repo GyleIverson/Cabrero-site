@@ -285,6 +285,8 @@
           return;
         }
         showUnregisteredDone();
+        // Sign out so the next visit starts clean
+        await supabaseClient.auth.signOut();
       } catch (e) {
         console.error(e);
         statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
