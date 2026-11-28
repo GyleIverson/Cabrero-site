@@ -42,7 +42,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <a href="index.html"><img src="imagine_images/d5Y8Q.jpg" alt="Cabrero App" class="logo"></a>
+      <a href="#" id="logoClose"><img src="imagine_images/d5Y8Q.jpg" alt="Cabrero App" class="logo"></a>
       <div class="lang-switch">
         <button data-lang="es" class="active">ES</button>
         <button data-lang="en">EN</button>
@@ -387,6 +387,11 @@
           statusEl.innerHTML = `<span class="note">${getT().closeFallback}</span>`;
         }
       }, 300);
+    });
+
+    document.getElementById('logoClose').addEventListener('click', (e) => {
+      e.preventDefault();
+      closeBtn.click();
     });
 
     init();
