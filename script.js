@@ -20,7 +20,8 @@ const translations = {
     benefit4: "Cero complicaciones: solo enciende la app al salir",
     footerNote: "Disponible para Android. Únete al testing cerrado en Google Play.",
     termsLink: "Términos de Uso",
-    privacyLink: "Política de Privacidad"
+    privacyLink: "Política de Privacidad",
+    back: "← Volver"
   },
   en: {
     title: "Cabrero App",
@@ -58,6 +59,9 @@ function setLanguage(lang) {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
   localStorage.setItem('cabrero-lang', lang);
+  if (typeof window.onLangChange === 'function') {
+    window.onLangChange(lang);
+  }
 }
 
 document.querySelectorAll('.lang-switch button').forEach(btn => {
