@@ -24,7 +24,7 @@
     <p class="note">Última actualización: 26 de noviembre de 2026</p>
   </div>
 
-  <script src="script.js?v=20261128d"></script>
+  <script src="script.js?v=20261128e"></script>
   <script>
     const privacy = {
       es: `
@@ -76,6 +76,8 @@
       lang = lang || localStorage.getItem('cabrero-lang') || 'es';
       document.getElementById('privacy-title').textContent = lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy';
       document.getElementById('privacy-content').innerHTML = privacy[lang];
+      const back = document.querySelector('[data-i18n="back"]');
+      if (back) back.textContent = lang === 'es' ? '← Volver' : '← Back';
     }
     window.onLangChange = updatePrivacy;
     // Ensure buttons work even if shared script doesn't call onLangChange

@@ -24,7 +24,7 @@
     <p class="note">Última actualización: 26 de noviembre de 2026</p>
   </div>
 
-  <script src="script.js?v=20261128d"></script>
+  <script src="script.js?v=20261128e"></script>
   <script>
     const terms = {
       es: `
@@ -84,6 +84,8 @@
       lang = lang || localStorage.getItem('cabrero-lang') || 'es';
       document.getElementById('terms-title').textContent = lang === 'es' ? 'Términos de Uso' : 'Terms of Use';
       document.getElementById('terms-content').innerHTML = terms[lang];
+      const back = document.querySelector('[data-i18n="back"]');
+      if (back) back.textContent = lang === 'es' ? '← Volver' : '← Back';
     }
     window.onLangChange = updateTerms;
     // Ensure buttons work even if shared script doesn't call onLangChange

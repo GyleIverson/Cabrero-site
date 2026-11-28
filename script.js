@@ -43,7 +43,8 @@ const translations = {
     benefit4: "Zero hassle: just turn the app on when you leave",
     footerNote: "Available for Android. Join the Google Play closed testing.",
     termsLink: "Terms of Use",
-    privacyLink: "Privacy Policy"
+    privacyLink: "Privacy Policy",
+    back: "← Back"
   }
 };
 
