@@ -18,7 +18,8 @@ const translations = {
     benefit2: "Vende más rápido viendo dónde están los bebedores",
     benefit3: "Control total: activa o pausa el seguimiento cuando quieras",
     benefit4: "Cero complicaciones: solo enciende la app al salir",
-    footerNote: "Disponible para Android. Únete al testing cerrado en Google Play.",
+    footerNote: "Menos caminar. Más clientes. Más ventas.",
+    footerPlay: "Estará disponible en Google Play. Únete como tester ahora.",
     termsLink: "Términos de Uso",
     privacyLink: "Política de Privacidad",
     back: "← Volver"
@@ -41,7 +42,8 @@ const translations = {
     benefit2: "Sell faster by seeing where drinkers are located",
     benefit3: "Full control: turn tracking on or off whenever you want",
     benefit4: "Zero hassle: just turn the app on when you leave",
-    footerNote: "Available for Android. Join the Google Play closed testing.",
+    footerNote: "Less walking. More customers. More money.",
+    footerPlay: "Will be available from Google Play. Join as a tester now.",
     termsLink: "Terms of Use",
     privacyLink: "Privacy Policy",
     back: "← Back"
