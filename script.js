@@ -2,8 +2,8 @@
 const translations = {
   es: {
     title: "Cabrero App",
-    subtitle: "Menos caminar. Encuentra clientes. Más ventas.",
-    heroPitch: "Menos caminar. Encuentra clientes. Más ventas. Consigue la Cabrero App.",
+    subtitle: "Menos caminar. Más clientes. Más ventas.",
+    heroPitch: "Menos caminar. Más clientes. Más ventas. Consigue la Cabrero App.",
     heroText: "Solo activa el seguimiento cuando sales a vender. La app registra tu ruta y horarios automáticamente. Avisamos a los bebedores cuándo y dónde sueles pasar para que te encuentren. Puedes compartir tu ubicación al minuto para que planifiquen mejor. También ves dónde están los bebedores ahora y en el pasado, para acortar tus caminatas y vender más rápido.",
     ctaDownload: "Regístrate como Tester",
     howTitle: "Cómo funciona (muy simple)",
@@ -24,8 +24,8 @@ const translations = {
   },
   en: {
     title: "Cabrero App",
-    subtitle: "Less walking. Find customers. More sales.",
-    heroPitch: "Less walking. Find customers. More sales. Get the Cabrero App.",
+    subtitle: "Less walking. More customers. More money.",
+    heroPitch: "Less walking. More customers. More money. Get the Cabrero App.",
     heroText: "Just turn tracking on when you go out to sell. The app automatically records your route and times. We let drinkers know when and where you usually travel so they can meet you. You can even share your location up to the minute so they can plan better. You also see where drinkers are right now and historically, so you can shorten your walks and sell out quicker.",
     ctaDownload: "Register as Tester",
     howTitle: "How it works (very simple)",
