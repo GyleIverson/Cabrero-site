@@ -73,7 +73,7 @@
       `
     };
     function updatePrivacy(lang) {
-      lang = lang || localStorage.getItem('dondecabreo-lang') || 'es';
+      lang = lang || localStorage.getItem('cabrero-lang') || 'es';
       document.getElementById('privacy-title').textContent = lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy';
       document.getElementById('privacy-content').innerHTML = privacy[lang];
     }

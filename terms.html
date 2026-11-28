@@ -81,7 +81,7 @@
       `
     };
     function updateTerms(lang) {
-      lang = lang || localStorage.getItem('dondecabreo-lang') || 'es';
+      lang = lang || localStorage.getItem('cabrero-lang') || 'es';
       document.getElementById('terms-title').textContent = lang === 'es' ? 'Términos de Uso' : 'Terms of Use';
       document.getElementById('terms-content').innerHTML = terms[lang];
     }
