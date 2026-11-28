@@ -314,7 +314,27 @@
           showUnregistered();
           return;
         }
-        await registerTester(session);
+
+        const email = session.user.email;
+        const already = await checkExisting(email);
+        const pending = sessionStorage.getItem('pendingRegistration') === '1';
+
+        if (already) {
+          sessionStorage.removeItem('pendingRegistration');
+          showWelcome(email);
+          return;
+        }
+
+        if (pending) {
+          // Explicit registration just completed via Google
+          sessionStorage.removeItem('pendingRegistration');
+          await registerTester(session);
+          return;
+        }
+
+        // Session exists but no row and no pending intent → clear stale state
+        await supabaseClient.auth.signOut();
+        showUnregistered();
       } catch (e) {
         console.error(e);
         statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
@@ -327,17 +347,20 @@
       statusEl.textContent = getT().working;
       googleBtn.disabled = true;
       try {
+        sessionStorage.setItem('pendingRegistration', '1');
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: 'google',
           options: { redirectTo: window.location.origin + window.location.pathname }
         });
         if (error) {
           console.error(error);
+          sessionStorage.removeItem('pendingRegistration');
           statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
           googleBtn.disabled = false;
         }
       } catch (e) {
         console.error(e);
+        sessionStorage.removeItem('pendingRegistration');
         statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
         googleBtn.disabled = false;
       }
