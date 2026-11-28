@@ -1,0 +1,30 @@
+# Cache-Control headers for development stage
+# TODO: Increase max-age as the site matures and changes become less frequent.
+# During active development we want short browser caches so updates appear quickly.
+
+/*
+  Cache-Control: public, max-age=60
+
+/*.html
+  Cache-Control: public, max-age=60
+
+/*.js
+  Cache-Control: public, max-age=60
+
+/*.css
+  Cache-Control: public, max-age=60
+
+/*.jpg
+  Cache-Control: public, max-age=60
+
+/*.jpeg
+  Cache-Control: public, max-age=60
+
+/*.png
+  Cache-Control: public, max-age=60
+
+/*.mp4
+  Cache-Control: public, max-age=60
+
+/*.webp
+  Cache-Control: public, max-age=60
