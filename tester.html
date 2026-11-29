@@ -69,6 +69,10 @@
           <button id="unregisterBtn" class="google-btn" style="background:#fff; border-color:#ddd; margin-bottom:0.5rem;" data-i18n="unregisterBtn">Unregister</button>
           <div id="confirmUnregister" style="display:none; margin-top:0.75rem;">
             <p data-i18n="sorryText" style="margin-bottom:0.75rem;">Sorry to see you go.</p>
+            <label style="display:flex; align-items:flex-start; gap:0.5rem; text-align:left; font-size:0.9rem; margin:0.75rem 0; max-width:320px; margin-left:auto; margin-right:auto;">
+              <input type="checkbox" id="futureInfoCheck" style="margin-top:0.2rem;">
+              <span data-i18n="futureInfoLabel">I’d like to receive future information about Cabrero App.</span>
+            </label>
             <button id="confirmUnregisterBtn" class="google-btn" style="background:#fff; border-color:#c62828; color:#c62828;" data-i18n="confirmUnregister">Yes, unregister me</button>
           </div>
           <div style="margin-top:0.75rem;">
@@ -100,6 +104,7 @@
     const unregisterBtn = document.getElementById('unregisterBtn');
     const confirmUnregister = document.getElementById('confirmUnregister');
     const confirmUnregisterBtn = document.getElementById('confirmUnregisterBtn');
+    const futureInfoCheck = document.getElementById('futureInfoCheck');
 
     const texts = {
       es: {
@@ -118,6 +123,7 @@
         welcomeBody: "Actualmente estás registrado como tester con <strong>{email}</strong>.",
         unregisterBtn: "Darme de baja",
         sorryText: "Lamentamos verte partir.",
+        futureInfoLabel: "Me gustaría recibir información futura sobre Cabrero App.",
         confirmUnregister: "Sí, darme de baja",
         unregisteredTitle: "Listo",
         unregisteredBody: "Ya no estás registrado. Gracias por tu interés.",
@@ -141,6 +147,7 @@
         welcomeBody: "You are currently registered as a tester as <strong>{email}</strong>.",
         unregisterBtn: "Unregister",
         sorryText: "Sorry to see you go.",
+        futureInfoLabel: "I’d like to receive future information about Cabrero App.",
         confirmUnregister: "Yes, unregister me",
         unregisteredTitle: "Done",
         unregisteredBody: "You are no longer registered. Thank you for your interest.",
@@ -279,8 +286,11 @@
     async function unregister() {
       if (!supabaseClient) return;
       statusEl.innerHTML = getT().working;
+      const wantsFuture = futureInfoCheck.checked;
       try {
-        const { error } = await supabaseClient.rpc('unregister_beta_tester');
+        const { error } = await supabaseClient.rpc('unregister_beta_tester', {
+          p_wants_future_info: wantsFuture
+        });
         if (error) {
           console.error(error);
           statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
@@ -373,6 +383,8 @@
     });
 
     unregisterBtn.addEventListener('click', () => {
+      futureInfoCheck.checked = false;
+      unregisterBtn.style.display = 'none';
       confirmUnregister.style.display = 'block';
     });
 
