@@ -394,7 +394,19 @@
 
     signOutLink.addEventListener('click', async (e) => {
       e.preventDefault();
-      if (supabaseClient) await supabaseClient.auth.signOut();
+      if (!supabaseClient) {
+        window.location.reload();
+        return;
+      }
+      try {
+        // Switching accounts hard-deletes the previous registration
+        await supabaseClient.rpc('unregister_beta_tester', {
+          p_wants_future_info: false
+        });
+      } catch (err) {
+        console.error('Failed to clear previous registration', err);
+      }
+      await supabaseClient.auth.signOut();
       window.location.reload();
     });
 
