@@ -247,26 +247,28 @@
 
     let supabaseClient = null;
 
-    async function checkExisting(email) {
-      const { data, error } = await supabaseClient.from('beta_testers').select('email').eq('email', email).maybeSingle();
-      return !error && !!data;
+    async function checkExisting() {
+      const { data, error } = await supabaseClient.rpc('is_beta_tester');
+      if (error) {
+        console.error('is_beta_tester error:', error);
+        return false;
+      }
+      return data === true;
     }
 
     async function registerTester(session) {
       const email = session.user.email;
-      const userId = session.user.id;
       statusEl.innerHTML = getT().working;
       try {
-        const already = await checkExisting(email);
-        const { error } = await withTimeout(
-          supabaseClient.from('beta_testers').upsert({ email, user_id: userId, source: 'promo-site' }, { onConflict: 'email' })
+        const { data, error } = await withTimeout(
+          supabaseClient.rpc('register_beta_tester')
         );
         if (error) {
-          console.error(error);
+          console.error('register_beta_tester error:', error);
           statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
           return;
         }
-        if (already) showWelcome(email);
+        if (data === 'existing') showWelcome(email);
         else showYoureIn(email);
       } catch (e) {
         console.error(e);
@@ -275,17 +277,16 @@
     }
 
     async function unregister() {
-      if (!currentEmail || !supabaseClient) return;
+      if (!supabaseClient) return;
       statusEl.innerHTML = getT().working;
       try {
-        const { error } = await supabaseClient.from('beta_testers').delete().eq('email', currentEmail);
+        const { error } = await supabaseClient.rpc('unregister_beta_tester');
         if (error) {
           console.error(error);
           statusEl.innerHTML = `<span class="error">${getT().error}</span>`;
           return;
         }
         showUnregisteredDone();
-        // Sign out so the next visit starts clean
         await supabaseClient.auth.signOut();
       } catch (e) {
         console.error(e);
@@ -316,7 +317,7 @@
         }
 
         const email = session.user.email;
-        const already = await checkExisting(email);
+        const already = await checkExisting();
         const pending = sessionStorage.getItem('pendingRegistration') === '1';
 
         if (already) {
