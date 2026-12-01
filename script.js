@@ -21,7 +21,7 @@ const translations = {
     benefit3: "Control total: activa o pausa el seguimiento cuando quieras",
     benefit4: "Cero complicaciones: solo enciende la app al salir",
     footerNote: "Menos caminar. Más clientes. Más ventas.",
-    footerPlay: "Estará disponible en Google Play. Únete como tester ahora.",
+    footerPlay: "Regístrate y úsala hoy. Abre cabrero.cabrero.app con la misma cuenta de Google.",
     termsLink: "Términos de Uso",
     privacyLink: "Política de Privacidad",
     back: "← Volver"
@@ -47,7 +47,7 @@ const translations = {
     benefit3: "Full control: turn tracking on or off whenever you want",
     benefit4: "Zero hassle: just turn the app on when you leave",
     footerNote: "Less walking. More customers. More money.",
-    footerPlay: "Will be available from Google Play. Join as a tester now.",
+    footerPlay: "Register and use it today. Open cabrero.cabrero.app with the same Google account.",
     termsLink: "Terms of Use",
     privacyLink: "Privacy Policy",
     back: "← Back"
