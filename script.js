@@ -47,7 +47,7 @@ const translations = {
     step4: "4. Sell more, walk less",
     step4Text: "See where drinkers are now and historically. Plan shorter routes and sell all your milk faster.",
     benefitsTitle: "Why shepherds use the app",
-    testimonialsTitle: "Real cabreros talking about the app",
+    testimonialsTitle: "Goat herders talking about the app",
     testimonial1: "“Wow! Customers come to me”",
     testimonial2: "“Wow! I have a lot more customers. I gotta get more goats!”",
     testimonial3: "“I’m selling out faster. I’m getting some more goats!”",
