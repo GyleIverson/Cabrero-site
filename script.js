@@ -16,7 +16,7 @@ const translations = {
     step4: "4. Vende más, camina menos",
     step4Text: "Ve dónde están los bebedores ahora y históricamente. Planifica rutas más cortas y vende toda la leche más rápido.",
     benefitsTitle: "¿Por qué los cabreros usan la app?",
-    testimonialsTitle: "Cabreros reales hablando de la app",
+    testimonialsTitle: "Pastores de cabras hablando sobre la aplicación",
     testimonial1: "“¡Guau! Los clientes vienen hacia mí”",
     testimonial2: "“¡Guau! Tengo muchísimos más clientes. ¡Necesito más cabras!”",
     testimonial3: "“Se me acaba la leche más rápido. ¡Voy por más cabras!”",
