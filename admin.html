@@ -9,19 +9,23 @@
     body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f6; color: #222; }
     header { background: #2d5a3d; color: #fff; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
     header a { color: #fff; text-decoration: none; font-weight: 600; }
-    .wrap { max-width: 720px; margin: 1.5rem auto; padding: 0 1rem; }
+    .wrap { max-width: 760px; margin: 1.5rem auto; padding: 0 1rem; }
     .card { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     label { display: block; font-size: 0.85rem; margin: 0.6rem 0 0.2rem; color: #444; }
     input, select, textarea { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; box-sizing: border-box; }
-    textarea { min-height: 80px; }
+    textarea { min-height: 70px; }
     button { background: #2d5a3d; color: #fff; border: 0; border-radius: 6px; padding: 0.55rem 1rem; font: inherit; cursor: pointer; }
     button.secondary { background: #eee; color: #222; }
     button.danger { background: #c62828; }
     .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .row > * { flex: 1; min-width: 120px; }
-    .item { border-bottom: 1px solid #eee; padding: 0.6rem 0; }
+    .lang-block { border: 1px solid #e5e5e5; border-radius: 8px; padding: 0.6rem 0.75rem; margin-top: 0.75rem; }
+    .lang-block h4 { margin: 0 0 0.25rem; font-size: 0.9rem; color: #2d5a3d; }
+    .item { border-bottom: 1px solid #eee; padding: 0.75rem 0; }
     .item:last-child { border-bottom: 0; }
-    .meta { font-size: 0.8rem; color: #666; }
+    .meta { font-size: 0.8rem; color: #666; margin-bottom: 0.35rem; }
+    .tr { font-size: 0.92rem; margin: 0.25rem 0; }
+    .tr b { font-size: 0.75rem; color: #2d5a3d; margin-right: 0.35rem; }
     .inactive { opacity: 0.55; }
     .error { color: #c62828; }
     .hidden { display: none; }
@@ -64,29 +68,43 @@
             </select>
           </div>
           <div>
-            <label>Language</label>
-            <select id="lang">
-              <option value="es">es</option>
-              <option value="en">en</option>
-            </select>
-          </div>
-          <div>
             <label>Weight</label>
             <input type="number" id="weight" value="1" min="1">
           </div>
         </div>
-        <label>Body</label>
-        <textarea id="body"></textarea>
-        <div class="row">
-          <div>
-            <label>Button label (optional)</label>
-            <input type="text" id="buttonLabel">
-          </div>
-          <div>
-            <label>Button URL (optional)</label>
-            <input type="text" id="buttonUrl">
+
+        <div class="lang-block">
+          <h4>Español</h4>
+          <label>Body</label>
+          <textarea id="esBody"></textarea>
+          <div class="row">
+            <div>
+              <label>Button label</label>
+              <input type="text" id="esButtonLabel">
+            </div>
+            <div>
+              <label>Button URL</label>
+              <input type="text" id="esButtonUrl">
+            </div>
           </div>
         </div>
+
+        <div class="lang-block">
+          <h4>English</h4>
+          <label>Body</label>
+          <textarea id="enBody"></textarea>
+          <div class="row">
+            <div>
+              <label>Button label</label>
+              <input type="text" id="enButtonLabel">
+            </div>
+            <div>
+              <label>Button URL</label>
+              <input type="text" id="enButtonUrl">
+            </div>
+          </div>
+        </div>
+
         <div style="margin-top:0.75rem" class="row">
           <button id="saveBtn">Save</button>
           <button id="clearBtn" class="secondary">Clear</button>
@@ -106,6 +124,7 @@
     const SUPABASE_URL = 'https://xxwxujiepiitgbmoxwnc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_xyAhOd0DPSjzlG-cqnLFPA_fBFDf9TJ';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const LANGS = ['es', 'en'];
 
     const gate = document.getElementById('gate');
     const app = document.getElementById('app');
@@ -126,15 +145,23 @@
       document.getElementById('editId').value = '';
       document.getElementById('channel').value = 'humor';
       document.getElementById('role').value = 'both';
-      document.getElementById('lang').value = 'es';
       document.getElementById('weight').value = '1';
-      document.getElementById('body').value = '';
-      document.getElementById('buttonLabel').value = '';
-      document.getElementById('buttonUrl').value = '';
+      LANGS.forEach(lang => {
+        document.getElementById(lang + 'Body').value = '';
+        document.getElementById(lang + 'ButtonLabel').value = '';
+        document.getElementById(lang + 'ButtonUrl').value = '';
+      });
       saveMsg.textContent = '';
     }
 
     document.getElementById('clearBtn').onclick = clearForm;
+
+    function translationsOf(row) {
+      const list = Array.isArray(row.translations) ? row.translations : [];
+      const map = {};
+      list.forEach(t => { map[t.lang] = t; });
+      return map;
+    }
 
     async function loadList() {
       const { data, error } = await sb.rpc('list_ad_content');
@@ -146,31 +173,42 @@
         listEl.innerHTML = '<p>No content yet.</p>';
         return;
       }
-      listEl.innerHTML = data.map(row => `
-        <div class="item ${row.active ? '' : 'inactive'}">
-          <div class="meta">${row.channel} · ${row.role} · ${row.lang} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
-          <div>${escapeHtml(row.body)}</div>
-          <div style="margin-top:0.4rem">
-            <button class="secondary" data-edit="${row.id}">Edit</button>
-            <button class="${row.active ? 'danger' : 'secondary'}" data-toggle="${row.id}" data-active="${row.active}">
-              ${row.active ? 'Deactivate' : 'Activate'}
-            </button>
+      listEl.innerHTML = data.map(row => {
+        const trs = translationsOf(row);
+        const bodies = LANGS.map(lang => {
+          const t = trs[lang];
+          const text = t && t.body ? escapeHtml(t.body) : '<span style="color:#999">—</span>';
+          return `<div class="tr"><b>${lang.toUpperCase()}</b> ${text}</div>`;
+        }).join('');
+        return `
+          <div class="item ${row.active ? '' : 'inactive'}">
+            <div class="meta">${row.channel} · ${row.role} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
+            ${bodies}
+            <div style="margin-top:0.45rem">
+              <button class="secondary" data-edit="${row.id}">Edit</button>
+              <button class="${row.active ? 'danger' : 'secondary'}" data-toggle="${row.id}" data-active="${row.active}">
+                ${row.active ? 'Deactivate' : 'Activate'}
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       listEl.querySelectorAll('[data-edit]').forEach(btn => {
         btn.onclick = () => {
           const row = data.find(r => r.id === btn.dataset.edit);
           if (!row) return;
+          const trs = translationsOf(row);
           document.getElementById('editId').value = row.id;
           document.getElementById('channel').value = row.channel;
           document.getElementById('role').value = row.role;
-          document.getElementById('lang').value = row.lang;
           document.getElementById('weight').value = row.weight;
-          document.getElementById('body').value = row.body;
-          document.getElementById('buttonLabel').value = row.button_label || '';
-          document.getElementById('buttonUrl').value = row.button_url || '';
+          LANGS.forEach(lang => {
+            const t = trs[lang] || {};
+            document.getElementById(lang + 'Body').value = t.body || '';
+            document.getElementById(lang + 'ButtonLabel').value = t.button_label || '';
+            document.getElementById(lang + 'ButtonUrl').value = t.button_url || '';
+          });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         };
       });
@@ -193,16 +231,21 @@
     document.getElementById('saveBtn').onclick = async () => {
       saveMsg.textContent = 'Saving…';
       const id = document.getElementById('editId').value || null;
+      const translations = {};
+      LANGS.forEach(lang => {
+        translations[lang] = {
+          body: document.getElementById(lang + 'Body').value,
+          button_label: document.getElementById(lang + 'ButtonLabel').value,
+          button_url: document.getElementById(lang + 'ButtonUrl').value
+        };
+      });
       const { error } = await sb.rpc('upsert_ad_content', {
         p_id: id,
         p_channel: document.getElementById('channel').value,
         p_role: document.getElementById('role').value,
-        p_lang: document.getElementById('lang').value,
-        p_body: document.getElementById('body').value,
-        p_button_label: document.getElementById('buttonLabel').value || null,
-        p_button_url: document.getElementById('buttonUrl').value || null,
         p_weight: parseInt(document.getElementById('weight').value, 10) || 1,
-        p_active: true
+        p_active: true,
+        p_translations: translations
       });
       if (error) {
         saveMsg.innerHTML = `<span class="error">${error.message}</span>`;
