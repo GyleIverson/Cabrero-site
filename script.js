@@ -30,6 +30,7 @@ const translations = {
     footerPlay: "Estará disponible en Google Play. Únete como tester ahora.",
     termsLink: "Términos de Uso",
     privacyLink: "Política de Privacidad",
+    licensingLink: "Licencia",
     back: "← Volver"
   },
   en: {
@@ -62,6 +63,7 @@ const translations = {
     footerPlay: "Will be available from Google Play. Join as a tester now.",
     termsLink: "Terms of Use",
     privacyLink: "Privacy Policy",
+    licensingLink: "Licensing",
     back: "← Back"
   }
 };
