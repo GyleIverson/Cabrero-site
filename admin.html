@@ -96,6 +96,16 @@
             <input type="number" id="weight" value="1" min="1">
           </div>
         </div>
+        <div class="row">
+          <div>
+            <label>Starts at</label>
+            <input type="datetime-local" id="startsAt">
+          </div>
+          <div>
+            <label>Ends at</label>
+            <input type="datetime-local" id="endsAt">
+          </div>
+        </div>
 
         <div class="lang-block">
           <h4>Español</h4>
@@ -170,6 +180,8 @@
       document.getElementById('channel').value = 'humor';
       document.getElementById('role').value = 'both';
       document.getElementById('weight').value = '1';
+      document.getElementById('startsAt').value = '';
+      document.getElementById('endsAt').value = '';
       LANGS.forEach(lang => {
         document.getElementById(lang + 'Body').value = '';
         document.getElementById(lang + 'ButtonLabel').value = '';
@@ -179,6 +191,21 @@
     }
 
     document.getElementById('clearBtn').onclick = clearForm;
+
+    function toLocalInput(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+        + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function fromLocalInput(value) {
+      if (!value) return null;
+      const d = new Date(value);
+      return isNaN(d.getTime()) ? null : d.toISOString();
+    }
 
     function translationsOf(row) {
       const list = Array.isArray(row.translations) ? row.translations : [];
@@ -214,7 +241,7 @@
         }).join('');
         return `
           <div class="item ${row.active ? '' : 'inactive'}">
-            <div class="meta">${row.channel}${row.code ? ' · ' + row.code : ''} · ${row.role} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
+            <div class="meta">${row.channel}${row.code ? ' · ' + row.code : ''} · ${row.role} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}${row.starts_at || row.ends_at ? ' · ' + (row.starts_at ? new Date(row.starts_at).toLocaleString() : '…') + ' → ' + (row.ends_at ? new Date(row.ends_at).toLocaleString() : '…') : ''}</div>
             ${bodies}
             <div style="margin-top:0.45rem">
               <button class="secondary" data-edit="${row.id}">Edit</button>
@@ -235,6 +262,8 @@
           document.getElementById('channel').value = row.channel;
           document.getElementById('role').value = row.role;
           document.getElementById('weight').value = row.weight;
+          document.getElementById('startsAt').value = toLocalInput(row.starts_at);
+          document.getElementById('endsAt').value = toLocalInput(row.ends_at);
           LANGS.forEach(lang => {
             const t = trs[lang] || {};
             document.getElementById(lang + 'Body').value = t.body || '';
@@ -277,7 +306,9 @@
         p_role: document.getElementById('role').value,
         p_weight: parseInt(document.getElementById('weight').value, 10) || 1,
         p_active: true,
-        p_translations: translations
+        p_translations: translations,
+        p_starts_at: fromLocalInput(document.getElementById('startsAt').value),
+        p_ends_at: fromLocalInput(document.getElementById('endsAt').value)
       });
       if (error) {
         saveMsg.innerHTML = `<span class="error">${error.message}</span>`;
