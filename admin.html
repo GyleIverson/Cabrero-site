@@ -46,6 +46,30 @@
 
     <div id="app" class="hidden">
       <div class="card">
+        <div class="row">
+          <div>
+            <label>Channel</label>
+            <select id="filterChannel">
+              <option value="all">All</option>
+              <option value="humor">humor</option>
+              <option value="cta">cta</option>
+              <option value="developer">developer</option>
+              <option value="survey">survey</option>
+              <option value="supplier">supplier</option>
+            </select>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="filterActive">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h3 style="margin-top:0">New / Edit</h3>
         <input type="hidden" id="editId">
         <div class="row">
@@ -169,11 +193,19 @@
         listEl.innerHTML = `<p class="error">${error.message}</p>`;
         return;
       }
-      if (!data || data.length === 0) {
-        listEl.innerHTML = '<p>No content yet.</p>';
+      const channel = document.getElementById('filterChannel').value;
+      const status = document.getElementById('filterActive').value;
+      const filtered = (data || []).filter(row => {
+        if (channel !== 'all' && row.channel !== channel) return false;
+        if (status === 'active' && !row.active) return false;
+        if (status === 'inactive' && row.active) return false;
+        return true;
+      });
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p>No content matches the filters.</p>';
         return;
       }
-      listEl.innerHTML = data.map(row => {
+      listEl.innerHTML = filtered.map(row => {
         const trs = translationsOf(row);
         const bodies = LANGS.map(lang => {
           const t = trs[lang];
@@ -255,6 +287,9 @@
       clearForm();
       loadList();
     };
+
+    document.getElementById('filterChannel').onchange = loadList;
+    document.getElementById('filterActive').onchange = loadList;
 
     async function boot() {
       const { data: { session } } = await sb.auth.getSession();
