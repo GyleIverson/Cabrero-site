@@ -214,7 +214,7 @@
         }).join('');
         return `
           <div class="item ${row.active ? '' : 'inactive'}">
-            <div class="meta">${row.channel} · ${row.role} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
+            <div class="meta">${row.channel}${row.code ? ' · ' + row.code : ''} · ${row.role} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
             ${bodies}
             <div style="margin-top:0.45rem">
               <button class="secondary" data-edit="${row.id}">Edit</button>
