@@ -48,6 +48,23 @@
       text-align: center;
       margin: 1.5rem 0;
     }
+    .map-view {
+      max-width: 360px;
+      margin: 1.5rem auto;
+      text-align: center;
+    }
+    .map-view img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .map-caption {
+      margin-top: 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      color: #333;
+    }
   </style>
 </head>
 <body>
@@ -76,7 +93,15 @@
       <div class="cta-row">
         <a href="tester.html" class="cta" data-i18n="ctaDownload" onclick="window.open(this.href, '_blank', 'noopener'); return false;">Regístrate como Tester</a>
       </div>
-      <!-- Replace # with your Google Form URL that collects name + Google email + phone -->
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="map-view">
+        <img src="imagine_images/cabrero_map_view.jpg" alt="Typical map view of cabrero routes and active sellers">
+        <p class="map-caption" data-i18n="mapCaption">Así se ve el mapa. Ves tus caminos y dónde están los bebedores.</p>
+      </div>
     </div>
   </section>
 
@@ -168,6 +193,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261128h"></script>
+  <script src="script.js?v=20261209d"></script>
 </body>
 </html>
