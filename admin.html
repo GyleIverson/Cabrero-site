@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdSpace Admin – Cabrero App</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f6; color: #222; }
+    header { background: #2d5a3d; color: #fff; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    .wrap { max-width: 720px; margin: 1.5rem auto; padding: 0 1rem; }
+    .card { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    label { display: block; font-size: 0.85rem; margin: 0.6rem 0 0.2rem; color: #444; }
+    input, select, textarea { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; box-sizing: border-box; }
+    textarea { min-height: 80px; }
+    button { background: #2d5a3d; color: #fff; border: 0; border-radius: 6px; padding: 0.55rem 1rem; font: inherit; cursor: pointer; }
+    button.secondary { background: #eee; color: #222; }
+    button.danger { background: #c62828; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 120px; }
+    .item { border-bottom: 1px solid #eee; padding: 0.6rem 0; }
+    .item:last-child { border-bottom: 0; }
+    .meta { font-size: 0.8rem; color: #666; }
+    .inactive { opacity: 0.55; }
+    .error { color: #c62828; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Cabrero App</a>
+    <span id="who"></span>
+  </header>
+
+  <div class="wrap">
+    <div id="gate" class="card">
+      <p>Sign in with the owner Google account to manage AdSpace content.</p>
+      <button id="signInBtn">Continue with Google</button>
+      <p id="gateMsg" class="error"></p>
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0">New / Edit</h3>
+        <input type="hidden" id="editId">
+        <div class="row">
+          <div>
+            <label>Channel</label>
+            <select id="channel">
+              <option value="humor">humor</option>
+              <option value="cta">cta</option>
+              <option value="developer">developer</option>
+              <option value="survey">survey</option>
+              <option value="supplier">supplier</option>
+            </select>
+          </div>
+          <div>
+            <label>Role</label>
+            <select id="role">
+              <option value="both">both</option>
+              <option value="shepherd">shepherd</option>
+              <option value="drinker">drinker</option>
+            </select>
+          </div>
+          <div>
+            <label>Language</label>
+            <select id="lang">
+              <option value="es">es</option>
+              <option value="en">en</option>
+            </select>
+          </div>
+          <div>
+            <label>Weight</label>
+            <input type="number" id="weight" value="1" min="1">
+          </div>
+        </div>
+        <label>Body</label>
+        <textarea id="body"></textarea>
+        <div class="row">
+          <div>
+            <label>Button label (optional)</label>
+            <input type="text" id="buttonLabel">
+          </div>
+          <div>
+            <label>Button URL (optional)</label>
+            <input type="text" id="buttonUrl">
+          </div>
+        </div>
+        <div style="margin-top:0.75rem" class="row">
+          <button id="saveBtn">Save</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+        <p id="saveMsg"></p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Content</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://xxwxujiepiitgbmoxwnc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_xyAhOd0DPSjzlG-cqnLFPA_fBFDf9TJ';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const gate = document.getElementById('gate');
+    const app = document.getElementById('app');
+    const who = document.getElementById('who');
+    const gateMsg = document.getElementById('gateMsg');
+    const listEl = document.getElementById('list');
+    const saveMsg = document.getElementById('saveMsg');
+
+    document.getElementById('signInBtn').onclick = async () => {
+      gateMsg.textContent = '';
+      await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.href }
+      });
+    };
+
+    function clearForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('channel').value = 'humor';
+      document.getElementById('role').value = 'both';
+      document.getElementById('lang').value = 'es';
+      document.getElementById('weight').value = '1';
+      document.getElementById('body').value = '';
+      document.getElementById('buttonLabel').value = '';
+      document.getElementById('buttonUrl').value = '';
+      saveMsg.textContent = '';
+    }
+
+    document.getElementById('clearBtn').onclick = clearForm;
+
+    async function loadList() {
+      const { data, error } = await sb.rpc('list_ad_content');
+      if (error) {
+        listEl.innerHTML = `<p class="error">${error.message}</p>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<p>No content yet.</p>';
+        return;
+      }
+      listEl.innerHTML = data.map(row => `
+        <div class="item ${row.active ? '' : 'inactive'}">
+          <div class="meta">${row.channel} · ${row.role} · ${row.lang} · weight ${row.weight} · ${row.active ? 'active' : 'inactive'}</div>
+          <div>${escapeHtml(row.body)}</div>
+          <div style="margin-top:0.4rem">
+            <button class="secondary" data-edit="${row.id}">Edit</button>
+            <button class="${row.active ? 'danger' : 'secondary'}" data-toggle="${row.id}" data-active="${row.active}">
+              ${row.active ? 'Deactivate' : 'Activate'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.onclick = () => {
+          const row = data.find(r => r.id === btn.dataset.edit);
+          if (!row) return;
+          document.getElementById('editId').value = row.id;
+          document.getElementById('channel').value = row.channel;
+          document.getElementById('role').value = row.role;
+          document.getElementById('lang').value = row.lang;
+          document.getElementById('weight').value = row.weight;
+          document.getElementById('body').value = row.body;
+          document.getElementById('buttonLabel').value = row.button_label || '';
+          document.getElementById('buttonUrl').value = row.button_url || '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+
+      listEl.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.dataset.toggle;
+          const next = btn.dataset.active !== 'true';
+          const { error } = await sb.rpc('set_ad_active', { p_id: id, p_active: next });
+          if (error) alert(error.message);
+          else loadList();
+        };
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+    }
+
+    document.getElementById('saveBtn').onclick = async () => {
+      saveMsg.textContent = 'Saving…';
+      const id = document.getElementById('editId').value || null;
+      const { error } = await sb.rpc('upsert_ad_content', {
+        p_id: id,
+        p_channel: document.getElementById('channel').value,
+        p_role: document.getElementById('role').value,
+        p_lang: document.getElementById('lang').value,
+        p_body: document.getElementById('body').value,
+        p_button_label: document.getElementById('buttonLabel').value || null,
+        p_button_url: document.getElementById('buttonUrl').value || null,
+        p_weight: parseInt(document.getElementById('weight').value, 10) || 1,
+        p_active: true
+      });
+      if (error) {
+        saveMsg.innerHTML = `<span class="error">${error.message}</span>`;
+        return;
+      }
+      saveMsg.textContent = 'Saved.';
+      clearForm();
+      loadList();
+    };
+
+    async function boot() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+
+      const email = session.user.email || '';
+      who.textContent = email;
+
+      const { data: isAdmin, error } = await sb.rpc('is_ad_admin');
+      if (error || !isAdmin) {
+        gateMsg.textContent = 'This account is not an admin. Add the email to ad_admins first.';
+        await sb.auth.signOut();
+        return;
+      }
+
+      gate.classList.add('hidden');
+      app.classList.remove('hidden');
+      loadList();
+    }
+
+    sb.auth.onAuthStateChange(() => boot());
+    boot();
+  </script>
+</body>
+</html>
