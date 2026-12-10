@@ -46,6 +46,26 @@
 
     <div id="app" class="hidden">
       <div class="card">
+        <h3 style="margin-top:0">Versions</h3>
+        <div class="row">
+          <div>
+            <label>PWA built at</label>
+            <input type="datetime-local" id="pwaBuiltAt">
+          </div>
+          <div>
+            <label>APK built at</label>
+            <input type="datetime-local" id="apkBuiltAt">
+          </div>
+        </div>
+        <div style="margin-top:0.75rem" class="row">
+          <button id="savePwaBtn">Save PWA</button>
+          <button id="saveApkBtn">Save APK</button>
+          <button id="apkNowBtn" class="secondary">Set APK to now</button>
+        </div>
+        <p id="versionMsg"></p>
+      </div>
+
+      <div class="card">
         <div class="row">
           <div>
             <label>Channel</label>
@@ -322,6 +342,31 @@
     document.getElementById('filterChannel').onchange = loadList;
     document.getElementById('filterActive').onchange = loadList;
 
+    async function loadVersions() {
+      const { data, error } = await sb.rpc('get_app_versions');
+      if (error || !data || data.length === 0) return;
+      document.getElementById('pwaBuiltAt').value = toLocalInput(data[0].pwa_built_at);
+      document.getElementById('apkBuiltAt').value = toLocalInput(data[0].apk_built_at);
+    }
+
+    async function saveVersion(kind) {
+      const msg = document.getElementById('versionMsg');
+      msg.textContent = 'Saving…';
+      const inputId = kind === 'pwa' ? 'pwaBuiltAt' : 'apkBuiltAt';
+      const fn = kind === 'pwa' ? 'set_pwa_built_at' : 'set_apk_built_at';
+      const value = fromLocalInput(document.getElementById(inputId).value);
+      const { error } = await sb.rpc(fn, { p_built_at: value });
+      msg.innerHTML = error ? `<span class="error">${error.message}</span>` : 'Saved.';
+      if (!error) loadVersions();
+    }
+
+    document.getElementById('savePwaBtn').onclick = () => saveVersion('pwa');
+    document.getElementById('saveApkBtn').onclick = () => saveVersion('apk');
+    document.getElementById('apkNowBtn').onclick = async () => {
+      document.getElementById('apkBuiltAt').value = toLocalInput(new Date().toISOString());
+      saveVersion('apk');
+    };
+
     async function boot() {
       const { data: { session } } = await sb.auth.getSession();
       if (!session) return;
@@ -338,6 +383,7 @@
 
       gate.classList.add('hidden');
       app.classList.remove('hidden');
+      loadVersions();
       loadList();
     }
 
