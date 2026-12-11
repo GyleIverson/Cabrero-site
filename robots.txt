@@ -1,0 +1,10 @@
+# Cabrero App promo site
+# Sitemap for search engines
+
+Sitemap: https://cabrero.app/sitemap.xml
+
+User-agent: *
+Allow: /
+
+# Admin page is intentionally not listed in the sitemap
+Disallow: /admin.html
