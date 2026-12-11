@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cabrero App – Menos caminar. Más clientes. Más ventas.</title>
-  <meta name="description" content="App simple para cabreros en Ciudad de Guatemala. Activa el seguimiento cuando sales a vender. Nosotros registramos tu ruta y avisamos a los bebedores. Vende más con menos esfuerzo.">
+  <meta name="description" content="App para cabreros en Ciudad de Guatemala. Activa el seguimiento al salir a vender y deja que los clientes te encuentren. Menos caminar, más ventas.">
   <link rel="stylesheet" href="styles.css">
   <style>
     .hero-video-wrap {
@@ -125,6 +125,59 @@
     "embedUrl": "https://cabrero.app/"
   }
 ]
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cabrero.app/#organization",
+      "name": "Cabrero App",
+      "url": "https://cabrero.app/",
+      "logo": "https://cabrero.app/imagine_images/d5Y8Q.jpg",
+      "description": "App for goat milk shepherds (cabreros) in Guatemala City. Less walking, more customers, more sales.",
+      "sameAs": ["https://dondecabrero.app/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cabrero.app/#website",
+      "url": "https://cabrero.app/",
+      "name": "Cabrero App",
+      "publisher": {"@id": "https://cabrero.app/#organization"},
+      "inLanguage": ["es", "en"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Es gratis para los cabreros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La Cabrero App es gratuita para los cabreros durante la fase de pruebas y se planea que siga siendo gratuita con opciones de publicidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el seguimiento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo activas el seguimiento cuando sales a vender. La app registra tu ruta y horarios. Los bebedores pueden ver cuándo y dónde sueles pasar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde funciona la app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Actualmente en Ciudad de Guatemala y áreas cercanas donde hay cabreros vendiendo leche de cabra fresca."
+          }
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body>
