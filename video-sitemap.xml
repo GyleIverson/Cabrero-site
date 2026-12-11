@@ -1,1 +1,47 @@
-$(cat /workspace/artifacts/cabrero-video-sitemap.xml)
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://cabrero.app/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://cabrero.app/imagine_images/hero.jpg</video:thumbnail_loc>
+      <video:title>Cabrero App – Menos caminar. Más clientes. Más ventas.</video:title>
+      <video:description>Pitch video for Cabrero App: Guatemalan goat milk shepherds. Less walking, more customers, more sales.</video:description>
+      <video:content_loc>https://cabrero.app/imagine_images/hero.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-27T00:00:00-06:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://cabrero.app/imagine_images/9d53b14e-fc29-4511-8eaa-c9395e0a8be5.jpg</video:thumbnail_loc>
+      <video:title>Testimonial: Los clientes vienen hacia mí</video:title>
+      <video:description>Goat milk shepherd testimonial about Cabrero App.</video:description>
+      <video:content_loc>https://cabrero.app/imagine_videos/pJKeh.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-27T00:00:00-06:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://cabrero.app/imagine_images/9c39cecb-7914-430a-9a42-b77288e9ea02.jpg</video:thumbnail_loc>
+      <video:title>Testimonial: Tengo muchísimos más clientes</video:title>
+      <video:description>Shepherd testimonial: many more customers with Cabrero App.</video:description>
+      <video:content_loc>https://cabrero.app/imagine_videos/0Aijd.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-27T00:00:00-06:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://cabrero.app/imagine_images/8f3337ad-765a-4e1b-a815-0f3fd3bfe3dc.jpg</video:thumbnail_loc>
+      <video:title>Testimonial: Se me acaba la leche más rápido</video:title>
+      <video:description>Shepherd testimonial: milk sells out faster with Cabrero App.</video:description>
+      <video:content_loc>https://cabrero.app/imagine_videos/ZoVil.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-27T00:00:00-06:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://cabrero.app/imagine_images/7d3bd665-90ac-4278-864a-2d129f3805f9.jpg</video:thumbnail_loc>
+      <video:title>Testimonial: Ya les conté a todos mis amigos</video:title>
+      <video:description>Shepherd testimonial: told friends about Cabrero App.</video:description>
+      <video:content_loc>https://cabrero.app/imagine_videos/1ELUr.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-27T00:00:00-06:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
