@@ -31,7 +31,14 @@ const translations = {
     termsLink: "Términos de Uso",
     privacyLink: "Política de Privacidad",
     licensingLink: "Licencia",
-    back: "← Volver"
+    back: "← Volver",
+    faqTitle: "Preguntas frecuentes",
+    faq1q: "¿Es gratis para los cabreros?",
+    faq1a: "Sí. La Cabrero App es gratuita para los cabreros durante la fase de pruebas y se planea que siga siendo gratuita con opciones de publicidad.",
+    faq2q: "¿Cómo funciona el seguimiento?",
+    faq2a: "Solo activas el seguimiento cuando sales a vender. La app registra tu ruta y horarios. Los bebedores pueden ver cuándo y dónde sueles pasar.",
+    faq3q: "¿Dónde funciona la app?",
+    faq3a: "Actualmente en Ciudad de Guatemala y áreas cercanas donde hay cabreros vendiendo leche de cabra fresca."
   },
   en: {
     title: "Cabrero App",
@@ -64,7 +71,14 @@ const translations = {
     termsLink: "Terms of Use",
     privacyLink: "Privacy Policy",
     licensingLink: "Licensing",
-    back: "← Back"
+    back: "← Back",
+    faqTitle: "Frequently asked questions",
+    faq1q: "Is it free for shepherds?",
+    faq1a: "Yes. Cabrero App is free for shepherds during the testing phase and is planned to stay free with advertising options.",
+    faq2q: "How does tracking work?",
+    faq2a: "Just turn tracking on when you go out to sell. The app records your route and times. Drinkers can see when and where you usually pass.",
+    faq3q: "Where does the app work?",
+    faq3a: "Currently in Guatemala City and nearby areas where shepherds sell fresh goat milk."
   }
 };
 
