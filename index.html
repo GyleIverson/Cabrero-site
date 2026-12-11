@@ -1,1 +1,259 @@
-$(cat /workspace/artifacts/cabrero-index-with-schema.html)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabrero App – Menos caminar. Más clientes. Más ventas.</title>
+  <meta name="description" content="App simple para cabreros en Ciudad de Guatemala. Activa el seguimiento cuando sales a vender. Nosotros registramos tu ruta y avisamos a los bebedores. Vende más con menos esfuerzo.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 1.5rem auto;
+    }
+    .hero-video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .hero-pitch-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12%;
+      text-align: center;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9);
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+    .hero-pitch {
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 1rem auto 1.5rem;
+      max-width: 500px;
+      line-height: 1.4;
+    }
+    .cta-row {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+    .map-view {
+      max-width: 360px;
+      margin: 1.5rem auto;
+      text-align: center;
+    }
+    .map-view img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .map-caption {
+      margin-top: 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      color: #333;
+    }
+  </style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Cabrero App – Menos caminar. Más clientes. Más ventas.",
+    "description": "Pitch video for Cabrero App: Guatemalan goat milk shepherds. Less walking, more customers, more sales. Shows a cabrero with goats, milking, and handing milk to customers.",
+    "thumbnailUrl": "https://cabrero.app/imagine_images/hero.jpg",
+    "uploadDate": "2026-11-27T00:00:00-06:00",
+    "duration": "PT15S",
+    "contentUrl": "https://cabrero.app/imagine_images/hero.mp4",
+    "embedUrl": "https://cabrero.app/",
+    "publisher": {"@type": "Organization", "name": "Cabrero App", "url": "https://cabrero.app/"}
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Testimonial: Los clientes vienen hacia mí",
+    "description": "Goat milk shepherd testimonial about Cabrero App. Customers come to him.",
+    "thumbnailUrl": "https://cabrero.app/imagine_images/9d53b14e-fc29-4511-8eaa-c9395e0a8be5.jpg",
+    "uploadDate": "2026-11-27T00:00:00-06:00",
+    "duration": "PT15S",
+    "contentUrl": "https://cabrero.app/imagine_videos/pJKeh.mp4",
+    "embedUrl": "https://cabrero.app/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Testimonial: Tengo muchísimos más clientes",
+    "description": "Shepherd testimonial: many more customers with Cabrero App, needs more goats.",
+    "thumbnailUrl": "https://cabrero.app/imagine_images/9c39cecb-7914-430a-9a42-b77288e9ea02.jpg",
+    "uploadDate": "2026-11-27T00:00:00-06:00",
+    "duration": "PT15S",
+    "contentUrl": "https://cabrero.app/imagine_videos/0Aijd.mp4",
+    "embedUrl": "https://cabrero.app/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Testimonial: Se me acaba la leche más rápido",
+    "description": "Shepherd testimonial: milk sells out faster with Cabrero App.",
+    "thumbnailUrl": "https://cabrero.app/imagine_images/8f3337ad-765a-4e1b-a815-0f3fd3bfe3dc.jpg",
+    "uploadDate": "2026-11-27T00:00:00-06:00",
+    "duration": "PT15S",
+    "contentUrl": "https://cabrero.app/imagine_videos/ZoVil.mp4",
+    "embedUrl": "https://cabrero.app/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Testimonial: Ya les conté a todos mis amigos",
+    "description": "Shepherd testimonial: told friends about Cabrero App, they love it too.",
+    "thumbnailUrl": "https://cabrero.app/imagine_images/7d3bd665-90ac-4278-864a-2d129f3805f9.jpg",
+    "uploadDate": "2026-11-27T00:00:00-06:00",
+    "duration": "PT15S",
+    "contentUrl": "https://cabrero.app/imagine_videos/1ELUr.mp4",
+    "embedUrl": "https://cabrero.app/"
+  }
+]
+</script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="imagine_images/d5Y8Q.jpg" alt="Cabrero App" class="logo">
+      <div class="lang-switch">
+        <button data-lang="es" class="active">ES</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="title">Cabrero App</h1>
+      <p class="subtitle" data-i18n="subtitle">Menos caminar. Más clientes. Más ventas.</p>
+      <div class="hero-video-wrap">
+        <video class="hero-video" autoplay muted loop playsinline controls poster="imagine_images/hero.jpg" aria-label="Cabrero App pitch video">
+          <source src="imagine_images/hero.mp4" type="video/mp4">
+          Tu navegador no soporta video.
+        </video>
+        <div class="hero-pitch-overlay" data-i18n="heroPitch">Menos caminar.<br>Más clientes.<br>Más ventas.<br>Consigue la Cabrero App.</div>
+      </div>
+      <p data-i18n="heroText">Solo activa el seguimiento cuando sales a vender. La app registra tu ruta y horarios automáticamente. Avisamos a los bebedores cuándo y dónde sueles pasar para que te encuentren. Puedes compartir tu ubicación al minuto para que planifiquen mejor. También ves dónde están los bebedores ahora y en el pasado, para acortar tus caminatas y vender más rápido.</p>
+      <div class="cta-row">
+        <a href="tester.html" class="cta" data-i18n="ctaDownload" onclick="window.open(this.href, '_blank', 'noopener'); return false;">Regístrate como Tester</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="map-view">
+        <img src="imagine_images/cabrero_map_view.jpg" alt="Typical map view of cabrero routes and active sellers">
+        <p class="map-caption" data-i18n="mapCaption">Así se ve el mapa. Ves tus caminos y dónde están los bebedores.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 data-i18n="howTitle">Cómo funciona (muy simple)</h2>
+      <div class="cards">
+        <div class="card">
+          <h3 data-i18n="step1">1. Activa y listo</h3>
+          <p data-i18n="step1Text">Enciende el seguimiento cuando sales a vender. Nosotros registramos tu camino y horarios. Tú solo vendes.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="step2">2. Los clientes te encuentran</h3>
+          <p data-i18n="step2Text">Avisamos a los bebedores cuándo y dónde sueles pasar. Puedes compartir tu ubicación al minuto para que te esperen.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="step3">3. Se acabó la leche</h3>
+          <p data-i18n="step3Text">Dile a la app cuando se te acaba la leche o dejas de vender por el día.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="step4">4. Vende más, camina menos</h3>
+          <p data-i18n="step4Text">Ve dónde están los bebedores ahora y históricamente. Planifica rutas más cortas y vende toda la leche más rápido.</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="tester.html" class="cta" data-i18n="ctaDownload" onclick="window.open(this.href, '_blank', 'noopener'); return false;">Regístrate como Tester</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--accent);">
+    <div class="container">
+      <h2 data-i18n="benefitsTitle">¿Por qué los cabreros usan la app?</h2>
+      <ul id="benefits-list" style="max-width: 600px; margin: 1rem auto; font-size: 1.1rem;">
+        <li data-i18n="benefit1">Menos caminar: los clientes te encuentran en tu ruta habitual</li>
+        <li data-i18n="benefit2">Vende más rápido viendo dónde están los bebedores</li>
+        <li data-i18n="benefit3">Control total: activa o pausa el seguimiento cuando quieras</li>
+        <li data-i18n="benefit4">Cero complicaciones: solo enciende la app al salir</li>
+      </ul>
+      <div class="cta-row">
+        <a href="tester.html" class="cta" data-i18n="ctaDownload" onclick="window.open(this.href, '_blank', 'noopener'); return false;">Regístrate como Tester</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 data-i18n="testimonialsTitle">Pastores de cabras hablando sobre la aplicación</h2>
+      <div class="testimonial-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+        <div class="testimonial-card">
+          <video controls playsinline style="width: 100%; border-radius: 12px; aspect-ratio: 9/16; object-fit: cover;" poster="imagine_images/9d53b14e-fc29-4511-8eaa-c9395e0a8be5.jpg">
+            <source src="imagine_videos/pJKeh.mp4" type="video/mp4">
+          </video>
+          <p style="text-align: center; margin-top: 0.5rem; font-weight: 600;" data-i18n="testimonial1">“¡Guau! Los clientes vienen hacia mí”</p>
+        </div>
+        <div class="testimonial-card">
+          <video controls playsinline style="width: 100%; border-radius: 12px; aspect-ratio: 9/16; object-fit: cover;" poster="imagine_images/9c39cecb-7914-430a-9a42-b77288e9ea02.jpg">
+            <source src="imagine_videos/0Aijd.mp4" type="video/mp4">
+          </video>
+          <p style="text-align: center; margin-top: 0.5rem; font-weight: 600;" data-i18n="testimonial2">“¡Guau! Tengo muchísimos más clientes. ¡Necesito más cabras!”</p>
+        </div>
+        <div class="testimonial-card">
+          <video controls playsinline style="width: 100%; border-radius: 12px; aspect-ratio: 9/16; object-fit: cover;" poster="imagine_images/8f3337ad-765a-4e1b-a815-0f3fd3bfe3dc.jpg">
+            <source src="imagine_videos/ZoVil.mp4" type="video/mp4">
+          </video>
+          <p style="text-align: center; margin-top: 0.5rem; font-weight: 600;" data-i18n="testimonial3">“Se me acaba la leche más rápido. ¡Voy por más cabras!”</p>
+        </div>
+        <div class="testimonial-card">
+          <video controls playsinline style="width: 100%; border-radius: 12px; aspect-ratio: 9/16; object-fit: cover;" poster="imagine_images/7d3bd665-90ac-4278-864a-2d129f3805f9.jpg">
+            <source src="imagine_videos/1ELUr.mp4" type="video/mp4">
+          </video>
+          <p style="text-align: center; margin-top: 0.5rem; font-weight: 600;" data-i18n="testimonial4">“Ya les conté a todos mis amigos. ¡A ellos también les encanta esta app!”</p>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="tester.html" class="cta" data-i18n="ctaDownload" onclick="window.open(this.href, '_blank', 'noopener'); return false;">Regístrate como Tester</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footerNote">Menos caminar. Más clientes. Más ventas.</p>
+      <p data-i18n="footerPlay">Estará disponible en Google Play. Únete como tester ahora.</p>
+      <p style="margin-top: 1rem;">
+        <a href="terms.html" data-i18n="termsLink">Términos de Uso</a>
+        <a href="privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
+        <a href="licensing.html" data-i18n="licensingLink">Licencia</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261210"></script>
+</body>
+</html>
