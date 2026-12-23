@@ -92,7 +92,6 @@
         html += `<p class="days">Suele vender: ${row.typical_days.join(', ')}</p>`;
       }
 
-      // Distance gate
       if (drinkerGeo && row.distance_km != null) {
         const km = Math.round(row.distance_km);
         if (km > 25) {
@@ -135,6 +134,11 @@
         }
         setStatus('Registrado');
 
+        // Pass scan id to the PWA so it can mark conversion
+        if (scanId) {
+          ctaEl.href = 'https://dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId);
+        }
+
         const geo = await Promise.race([
           geoPromise,
           new Promise((r) => setTimeout(() => r(null), 9000))
@@ -149,7 +153,6 @@
           });
         }
 
-        // Fetch status
         const { data: rows, error: stErr } = await client.rpc('get_cabrero_status_by_qr', {
           p_qr_code: qrCode,
           p_lat: geo ? geo.lat : null,
