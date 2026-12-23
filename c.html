@@ -113,6 +113,7 @@
       setStatus('');
     } else {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      let currentScanId = null;
 
       const geoPromise = new Promise((resolve) => {
         if (!navigator.geolocation) { resolve(null); return; }
@@ -121,6 +122,22 @@
           () => resolve(null),
           { enableHighAccuracy: false, timeout: 8000, maximumAge: 30000 }
         );
+      });
+
+      // Mark opened_app when the CTA is clicked (works even for anonymous)
+      ctaEl.addEventListener('click', async (e) => {
+        if (!currentScanId) return;
+        e.preventDefault();
+        try {
+          await client.rpc('mark_qr_conversion', {
+            p_scan_id: currentScanId,
+            p_opened_app: true,
+            p_registered: false
+          });
+        } catch (err) {
+          console.error('mark_qr_conversion', err);
+        }
+        window.location.href = ctaEl.href;
       });
 
       client.rpc('log_qr_scan', {
@@ -132,9 +149,9 @@
           setStatus('Error al registrar');
           return;
         }
+        currentScanId = scanId;
         setStatus('Registrado');
 
-        // Pass scan id to the PWA so it can mark conversion
         if (scanId) {
           ctaEl.href = 'https://dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId);
         }
