@@ -9,7 +9,7 @@
     body { background: #f7f7f7; }
     .scan-box {
       max-width: 420px;
-      margin: 3rem auto;
+      margin: 2rem auto;
       padding: 1.75rem 1.5rem;
       background: #fff;
       border-radius: 12px;
@@ -18,6 +18,13 @@
     }
     .scan-box h1 { margin: 0 0 0.5rem; font-size: 1.6rem; }
     .scan-box p { margin: 0.5rem 0; line-height: 1.45; color: #333; }
+    .status-line { font-weight: 600; margin: 0.75rem 0; }
+    .selling { color: #1b5e20; }
+    .paused { color: #e65100; }
+    .inactive { color: #666; }
+    .days { font-size: 0.95rem; color: #444; }
+    .near { font-size: 0.9rem; color: #555; margin-top: 0.5rem; }
+    .far { background: #fff3e0; padding: 0.75rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; }
     .cta {
       display: inline-block;
       margin-top: 1.25rem;
@@ -34,7 +41,9 @@
 <body>
   <div class="scan-box">
     <h1>Cabrero App</h1>
-    <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
+    <div id="content">
+      <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
+    </div>
     <a class="cta" href="https://dondecabrero.app" id="cta">Ver el mapa</a>
     <p class="small" id="status"></p>
   </div>
@@ -54,10 +63,51 @@
     }
 
     const qrCode = getQrCode();
+    const contentEl = document.getElementById('content');
     const statusEl = document.getElementById('status');
+    const ctaEl = document.getElementById('cta');
 
-    function setStatus(text) {
-      statusEl.textContent = text;
+    function setStatus(text) { statusEl.textContent = text; }
+
+    function renderStatus(row, drinkerGeo) {
+      if (!row) {
+        contentEl.innerHTML = '<p>No encontramos este cabrero.</p>';
+        return;
+      }
+
+      const name = row.display_name || 'Este cabrero';
+      let statusClass = 'inactive';
+      let statusText = 'No está vendiendo ahora';
+      if (row.status === 'selling') {
+        statusClass = 'selling';
+        statusText = 'Está vendiendo ahora';
+      } else if (row.status === 'paused') {
+        statusClass = 'paused';
+        statusText = 'Está en pausa';
+      }
+
+      let html = `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
+
+      if (row.typical_days && row.typical_days.length) {
+        html += `<p class="days">Suele vender: ${row.typical_days.join(', ')}</p>`;
+      }
+
+      // Distance gate
+      if (drinkerGeo && row.distance_km != null) {
+        const km = Math.round(row.distance_km);
+        if (km > 25) {
+          html += `<div class="far">
+            Este cabrero está a unos ${km} km.
+            <br>Mira el mapa para ver si hay otros más cerca.
+            <br>Si conoces cabreros cerca de ti, compárteles la app.
+          </div>`;
+          ctaEl.textContent = 'Ver cabreros cercanos';
+        } else if (row.nearest_lat != null) {
+          html += `<p class="near">Punto reciente más cercano: ~${km} km</p>`;
+        }
+      }
+
+      contentEl.innerHTML = html;
     }
 
     if (!qrCode) {
@@ -65,61 +115,56 @@
     } else {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      // Ask for location early so the permission prompt is tied to page load
-      // and we have a better chance of getting a result before the user leaves.
       const geoPromise = new Promise((resolve) => {
-        if (!navigator.geolocation) {
-          resolve(null);
-          return;
-        }
+        if (!navigator.geolocation) { resolve(null); return; }
         navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-            source: 'browser'
-          }),
-          (err) => {
-            console.warn('geo error', err.code, err.message);
-            resolve(null);
-          },
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, source: 'browser' }),
+          () => resolve(null),
           { enableHighAccuracy: false, timeout: 8000, maximumAge: 30000 }
         );
       });
 
-      // Log the scan immediately (no location yet)
       client.rpc('log_qr_scan', {
         p_qr_code: qrCode,
         p_user_agent: navigator.userAgent || null
       }).then(async ({ data: scanId, error }) => {
         if (error) {
           console.error('log_qr_scan', error);
-          setStatus('Scan logged with error');
+          setStatus('Error al registrar');
           return;
         }
-        setStatus('Scan logged');
+        setStatus('Registrado');
 
-        // Wait briefly for location, then update if we got one
         const geo = await Promise.race([
           geoPromise,
           new Promise((r) => setTimeout(() => r(null), 9000))
         ]);
 
         if (geo && scanId) {
-          const { error: upErr } = await client.rpc('update_qr_scan_location', {
+          await client.rpc('update_qr_scan_location', {
             p_scan_id: scanId,
             p_approx_lat: geo.lat,
             p_approx_lng: geo.lng,
             p_location_source: geo.source
           });
-          if (upErr) {
-            console.error('update_qr_scan_location', upErr);
-            setStatus('Scan logged, location update failed');
-          } else {
-            setStatus('Scan + location saved');
-          }
-        } else {
-          setStatus('Scan logged (no location)');
         }
+
+        // Fetch status
+        const { data: rows, error: stErr } = await client.rpc('get_cabrero_status_by_qr', {
+          p_qr_code: qrCode,
+          p_lat: geo ? geo.lat : null,
+          p_lng: geo ? geo.lng : null
+        });
+
+        if (stErr) {
+          console.error(stErr);
+          setStatus('Registrado (sin estado)');
+          return;
+        }
+
+        const row = Array.isArray(rows) ? rows[0] : rows;
+        renderStatus(row, geo);
+        setStatus(geo ? 'Registrado + ubicación' : 'Registrado');
       });
     }
   </script>
