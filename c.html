@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabrero App</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #f7f7f7; }
+    .scan-box {
+      max-width: 420px;
+      margin: 3rem auto;
+      padding: 1.75rem 1.5rem;
+      background: #fff;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .scan-box h1 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+    .scan-box p { margin: 0.5rem 0; line-height: 1.45; color: #333; }
+    .cta {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: #2d5a3d;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .small { font-size: 0.85rem; color: #666; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="scan-box">
+    <h1>Cabrero App</h1>
+    <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
+    <a class="cta" href="https://dondecabrero.app" id="cta">Ver el mapa</a>
+    <p class="small" id="status"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://xxwxujiepiitgbmoxwnc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_xyAhOd0DPSjzlG-cqnLFPA_fBFDf9TJ';
+
+    // Accept /c/123 or /c.html?id=123
+    function getQrCode() {
+      const path = location.pathname;
+      const m = path.match(/\/c\/(\d+)/);
+      if (m) return parseInt(m[1], 10);
+      const q = new URLSearchParams(location.search).get('id');
+      if (q && /^\d+$/.test(q)) return parseInt(q, 10);
+      return null;
+    }
+
+    const qrCode = getQrCode();
+    const statusEl = document.getElementById('status');
+
+    if (!qrCode) {
+      statusEl.textContent = '';
+    } else {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      client.rpc('log_qr_scan', {
+        p_qr_code: qrCode,
+        p_user_agent: navigator.userAgent || null
+      }).then(({ data: scanId, error }) => {
+        if (error) {
+          console.error(error);
+          return;
+        }
+        // Optional: ask for coarse location after the scan is logged
+        if (navigator.geolocation && scanId) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              client.rpc('update_qr_scan_location', {
+                p_scan_id: scanId,
+                p_approx_lat: pos.coords.latitude,
+                p_approx_lng: pos.coords.longitude,
+                p_location_source: 'browser'
+              });
+            },
+            () => {}, // ignore denial
+            { enableHighAccuracy: false, timeout: 5000, maximumAge: 60000 }
+          );
+        }
+      });
+    }
+  </script>
+</body>
+</html>
