@@ -28,7 +28,7 @@
       border-radius: 8px;
       font-weight: 600;
     }
-    .small { font-size: 0.85rem; color: #666; margin-top: 1.5rem; }
+    .small { font-size: 0.85rem; color: #666; margin-top: 1.5rem; min-height: 1.2em; }
   </style>
 </head>
 <body>
@@ -44,7 +44,6 @@
     const SUPABASE_URL = 'https://xxwxujiepiitgbmoxwnc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_xyAhOd0DPSjzlG-cqnLFPA_fBFDf9TJ';
 
-    // Accept /c/123 or /c.html?id=123
     function getQrCode() {
       const path = location.pathname;
       const m = path.match(/\/c\/(\d+)/);
@@ -57,33 +56,69 @@
     const qrCode = getQrCode();
     const statusEl = document.getElementById('status');
 
+    function setStatus(text) {
+      statusEl.textContent = text;
+    }
+
     if (!qrCode) {
-      statusEl.textContent = '';
+      setStatus('');
     } else {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+      // Ask for location early so the permission prompt is tied to page load
+      // and we have a better chance of getting a result before the user leaves.
+      const geoPromise = new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve(null);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            source: 'browser'
+          }),
+          (err) => {
+            console.warn('geo error', err.code, err.message);
+            resolve(null);
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 30000 }
+        );
+      });
+
+      // Log the scan immediately (no location yet)
       client.rpc('log_qr_scan', {
         p_qr_code: qrCode,
         p_user_agent: navigator.userAgent || null
-      }).then(({ data: scanId, error }) => {
+      }).then(async ({ data: scanId, error }) => {
         if (error) {
-          console.error(error);
+          console.error('log_qr_scan', error);
+          setStatus('Scan logged with error');
           return;
         }
-        // Optional: ask for coarse location after the scan is logged
-        if (navigator.geolocation && scanId) {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              client.rpc('update_qr_scan_location', {
-                p_scan_id: scanId,
-                p_approx_lat: pos.coords.latitude,
-                p_approx_lng: pos.coords.longitude,
-                p_location_source: 'browser'
-              });
-            },
-            () => {}, // ignore denial
-            { enableHighAccuracy: false, timeout: 5000, maximumAge: 60000 }
-          );
+        setStatus('Scan logged');
+
+        // Wait briefly for location, then update if we got one
+        const geo = await Promise.race([
+          geoPromise,
+          new Promise((r) => setTimeout(() => r(null), 9000))
+        ]);
+
+        if (geo && scanId) {
+          const { error: upErr } = await client.rpc('update_qr_scan_location', {
+            p_scan_id: scanId,
+            p_approx_lat: geo.lat,
+            p_approx_lng: geo.lng,
+            p_location_source: geo.source
+          });
+          if (upErr) {
+            console.error('update_qr_scan_location', upErr);
+            setStatus('Scan logged, location update failed');
+          } else {
+            setStatus('Scan + location saved');
+          }
+        } else {
+          setStatus('Scan logged (no location)');
         }
       });
     }
