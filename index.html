@@ -7,209 +7,30 @@
   <meta name="description" content="App para cabreros en Ciudad de Guatemala. Activa el seguimiento al salir a vender y deja que los clientes te encuentren. Menos caminar, más ventas.">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .hero-video-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      margin: 1.5rem auto;
-    }
-    .hero-video {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-    }
-    .hero-pitch-overlay {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 12%;
-      text-align: center;
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.45;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9);
-      padding: 0 1rem;
-      pointer-events: none;
-    }
-    .hero-pitch {
-      font-size: 1.25rem;
-      font-weight: 600;
-      text-align: center;
-      margin: 1rem auto 1.5rem;
-      max-width: 500px;
-      line-height: 1.4;
-    }
-    .cta-row {
-      text-align: center;
-      margin: 1.5rem 0;
-    }
-    .map-view {
-      max-width: 360px;
-      margin: 1.5rem auto;
-      text-align: center;
-    }
-    .map-view img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-    }
-    .map-caption {
-      margin-top: 0.75rem;
-      font-size: 1.05rem;
-      line-height: 1.4;
-      color: #333;
-    }
-    .faq {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .faq details {
-      background: #f8f8f8;
-      border-radius: 8px;
-      margin-bottom: 0.75rem;
-      padding: 0.75rem 1rem;
-    }
-    .faq summary {
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 1.05rem;
-    }
-    .faq details p {
-      margin: 0.6rem 0 0.2rem;
-      line-height: 1.45;
-    }
+    .hero-video-wrap { position: relative; width: 100%; max-width: 360px; margin: 1.5rem auto; }
+    .hero-video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .hero-pitch-overlay { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.45; text-shadow: 0 2px 8px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9); padding: 0 1rem; pointer-events: none; }
+    .hero-pitch { font-size: 1.25rem; font-weight: 600; text-align: center; margin: 1rem auto 1.5rem; max-width: 500px; line-height: 1.4; }
+    .cta-row { text-align: center; margin: 1.5rem 0; }
+    .map-view { max-width: 360px; margin: 1.5rem auto; text-align: center; }
+    .map-view img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .map-caption { margin-top: 0.75rem; font-size: 1.05rem; line-height: 1.4; color: #333; }
+    .faq { max-width: 700px; margin: 0 auto; }
+    .faq details { background: #f8f8f8; border-radius: 8px; margin-bottom: 0.75rem; padding: 0.75rem 1rem; }
+    .faq summary { font-weight: 600; cursor: pointer; font-size: 1.05rem; }
+    .faq details p { margin: 0.6rem 0 0.2rem; line-height: 1.45; }
   </style>
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Cabrero App – Menos caminar. Más clientes. Más ventas.",
-    "description": "Pitch video for Cabrero App: Guatemalan goat milk shepherds. Less walking, more customers, more sales. Shows a cabrero with goats, milking, and handing milk to customers.",
-    "thumbnailUrl": "https://cabrero.app/imagine_images/hero.jpg",
-    "uploadDate": "2026-11-27T00:00:00-06:00",
-    "duration": "PT15S",
-    "contentUrl": "https://cabrero.app/imagine_images/hero.mp4",
-    "embedUrl": "https://cabrero.app/",
-    "publisher": {"@type": "Organization", "name": "Cabrero App", "url": "https://cabrero.app/"}
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Testimonial: Los clientes vienen hacia mí",
-    "description": "Goat milk shepherd testimonial about Cabrero App. Customers come to him.",
-    "thumbnailUrl": "https://cabrero.app/imagine_images/9d53b14e-fc29-4511-8eaa-c9395e0a8be5.jpg",
-    "uploadDate": "2026-11-27T00:00:00-06:00",
-    "duration": "PT15S",
-    "contentUrl": "https://cabrero.app/imagine_videos/pJKeh.mp4",
-    "embedUrl": "https://cabrero.app/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Testimonial: Tengo muchísimos más clientes",
-    "description": "Shepherd testimonial: many more customers with Cabrero App, needs more goats.",
-    "thumbnailUrl": "https://cabrero.app/imagine_images/9c39cecb-7914-430a-9a42-b77288e9ea02.jpg",
-    "uploadDate": "2026-11-27T00:00:00-06:00",
-    "duration": "PT15S",
-    "contentUrl": "https://cabrero.app/imagine_videos/0Aijd.mp4",
-    "embedUrl": "https://cabrero.app/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Testimonial: Se me acaba la leche más rápido",
-    "description": "Shepherd testimonial: milk sells out faster with Cabrero App.",
-    "thumbnailUrl": "https://cabrero.app/imagine_images/8f3337ad-765a-4e1b-a815-0f3fd3bfe3dc.jpg",
-    "uploadDate": "2026-11-27T00:00:00-06:00",
-    "duration": "PT15S",
-    "contentUrl": "https://cabrero.app/imagine_videos/ZoVil.mp4",
-    "embedUrl": "https://cabrero.app/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Testimonial: Ya les conté a todos mis amigos",
-    "description": "Shepherd testimonial: told friends about Cabrero App, they love it too.",
-    "thumbnailUrl": "https://cabrero.app/imagine_images/7d3bd665-90ac-4278-864a-2d129f3805f9.jpg",
-    "uploadDate": "2026-11-27T00:00:00-06:00",
-    "duration": "PT15S",
-    "contentUrl": "https://cabrero.app/imagine_videos/1ELUr.mp4",
-    "embedUrl": "https://cabrero.app/"
-  }
-]
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://cabrero.app/#organization",
-      "name": "Cabrero App",
-      "url": "https://cabrero.app/",
-      "logo": "https://cabrero.app/imagine_images/d5Y8Q.jpg",
-      "description": "App for goat milk shepherds (cabreros) in Guatemala City. Less walking, more customers, more sales.",
-      "sameAs": ["https://dondecabrero.app/"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://cabrero.app/#website",
-      "url": "https://cabrero.app/",
-      "name": "Cabrero App",
-      "publisher": {"@id": "https://cabrero.app/#organization"},
-      "inLanguage": ["es", "en"]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Es gratis para los cabreros?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. La Cabrero App es gratuita para los cabreros durante la fase de pruebas y se planea que siga siendo gratuita con opciones de publicidad."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo funciona el seguimiento?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Solo activas el seguimiento cuando sales a vender. La app registra tu ruta y horarios. Los bebedores pueden ver cuándo y dónde sueles pasar."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Dónde funciona la app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Actualmente en Ciudad de Guatemala y áreas cercanas donde hay cabreros vendiendo leche de cabra fresca."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <img src="imagine_images/d5Y8Q.jpg" alt="Cabrero App" class="logo">
+      <img src="logo-edgy.svg" alt="Cabrero App" class="logo">
       <div class="lang-switch">
         <button data-lang="es" class="active">ES</button>
         <button data-lang="en">EN</button>
       </div>
     </div>
   </header>
-
   <section class="hero">
     <div class="container">
       <h1 data-i18n="title">Cabrero App</h1>
@@ -227,7 +48,6 @@
       </div>
     </div>
   </section>
-
   <section>
     <div class="container">
       <div class="map-view">
@@ -236,7 +56,6 @@
       </div>
     </div>
   </section>
-
   <section>
     <div class="container">
       <h2 data-i18n="howTitle">Cómo funciona (muy simple)</h2>
@@ -263,7 +82,6 @@
       </div>
     </div>
   </section>
-
   <section style="background: var(--accent);">
     <div class="container">
       <h2 data-i18n="benefitsTitle">¿Por qué los cabreros usan la app?</h2>
@@ -278,7 +96,6 @@
       </div>
     </div>
   </section>
-
   <section>
     <div class="container">
       <h2 data-i18n="testimonialsTitle">Pastores de cabras hablando sobre la aplicación</h2>
@@ -313,7 +130,6 @@
       </div>
     </div>
   </section>
-
   <section>
     <div class="container">
       <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
@@ -333,7 +149,6 @@
       </div>
     </div>
   </section>
-
   <footer>
     <div class="container">
       <p data-i18n="footerNote">Menos caminar. Más clientes. Más ventas.</p>
@@ -345,7 +160,6 @@
       </p>
     </div>
   </footer>
-
   <script src="script.js?v=20261211"></script>
 </body>
 </html>
