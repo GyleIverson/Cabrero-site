@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merch – Cabrero App</title>
+  <meta name="description" content="Gorras, camisetas y stickers de Cabrero App.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .merch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 640px) {
+      .merch-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .merch-item {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .merch-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fafafa;
+    }
+    .merch-item .info {
+      padding: 1.2rem;
+    }
+    .merch-item h3 {
+      margin-bottom: 0.3rem;
+      color: var(--primary-dark);
+    }
+    .merch-item p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    .price {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-top: 0.5rem;
+    }
+    .cta-row { text-align: center; margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html"><img src="logo-edgy.svg" alt="Cabrero App" class="logo"></a>
+      <div class="lang-switch">
+        <button data-lang="es" class="active">ES</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="merchTitle">Merch</h1>
+      <p class="subtitle" data-i18n="merchSubtitle">Gorras, camisetas y stickers para cabreros.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="merch-grid">
+        <div class="merch-item">
+          <img src="merch/cap.png" alt="Gorra Cabrero App">
+          <div class="info">
+            <h3 data-i18n="merchCap">Gorra</h3>
+            <p data-i18n="merchCapDesc">Gorra negra con el logo y Cabrero App.</p>
+            <p class="price" data-i18n="merchCapPrice">Q 80</p>
+          </div>
+        </div>
+
+        <div class="merch-item">
+          <img src="merch/tee-pocket.png" alt="Camiseta con bolsillo">
+          <div class="info">
+            <h3 data-i18n="merchTeePocket">Camiseta con bolsillo</h3>
+            <p data-i18n="merchTeePocketDesc">Camiseta negra con logo y texto en el bolsillo.</p>
+            <p class="price" data-i18n="merchTeePocketPrice">Q 120</p>
+          </div>
+        </div>
+
+        <div class="merch-item">
+          <img src="merch/tee-tienes-leche.jpg" alt="Camiseta ¿Tienes Leche?">
+          <div class="info">
+            <h3 data-i18n="merchTeeLeche">Camiseta ¿Tienes Leche?</h3>
+            <p data-i18n="merchTeeLecheDesc">Espalda con “¿Tienes Leche? de cabra”.</p>
+            <p class="price" data-i18n="merchTeeLechePrice">Q 120</p>
+          </div>
+        </div>
+
+        <div class="merch-item">
+          <img src="merch/tee-goat-milk.jpg" alt="Camiseta GOAT MILK?">
+          <div class="info">
+            <h3 data-i18n="merchTeeGoat">Camiseta GOAT MILK?</h3>
+            <p data-i18n="merchTeeGoatDesc">Espalda con “GOAT MILK?”.</p>
+            <p class="price" data-i18n="merchTeeGoatPrice">Q 120</p>
+          </div>
+        </div>
+
+        <div class="merch-item">
+          <img src="merch/sticker.jpg" alt="Sticker para vasos">
+          <div class="info">
+            <h3 data-i18n="merchSticker">Sticker para vasos</h3>
+            <p data-i18n="merchStickerDesc">Pegatina ovalada con QR. Leche fresca, rica y saludable.</p>
+            <p class="price" data-i18n="merchStickerPrice">Q 2 c/u</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="https://wa.me/50233695266?text=Hola%20-%20quiero%20merch%20de%20Cabrero%20App" class="cta" target="_blank" rel="noopener" data-i18n="merchCta">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footerNote">Menos caminar. Más clientes. Más ventas.</p>
+      <p style="margin-top: 1rem;">
+        <a href="index.html" data-i18n="backHome">← Inicio</a>
+        <a href="terms.html" data-i18n="termsLink">Términos de Uso</a>
+        <a href="privacy.html" data-i18n="privacyLink">Política de Privacidad</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261224"></script>
+</body>
+</html>
