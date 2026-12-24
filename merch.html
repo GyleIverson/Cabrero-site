@@ -45,6 +45,30 @@
       margin-top: 0.5rem;
     }
     .cta-row { text-align: center; margin: 2rem 0; }
+    .why-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 1.5rem auto;
+      padding: 0.8rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .why-panel {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem;
+      display: none;
+    }
+    .why-panel.open { display: block; }
+    .why-panel h3 { margin-top: 1.2rem; margin-bottom: 0.4rem; }
+    .why-panel p { margin-bottom: 0.8rem; line-height: 1.5; }
+
   </style>
 </head>
 <body>
@@ -114,6 +138,19 @@
         </div>
       </div>
 
+      
+      <button class="why-btn" id="whyBtn" data-i18n="whyBtn">¿Por qué usar merch?</button>
+      <div class="why-panel" id="whyPanel">
+        <h3 data-i18n="howSeeYou">Te ven de lejos</h3>
+        <p data-i18n="howSeeYouText">La gorra y la camiseta con el logo hacen que la gente te reconozca mientras caminas. No tienen que preguntar si vendes leche — ya lo ven.</p>
+        <h3 data-i18n="howScan">Escanean y te encuentran después</h3>
+        <p data-i18n="howScanText">El código QR en la espalda de la camiseta y en el sticker del vaso lleva a esta página. El cliente puede guardar el enlace, ver cuándo sueles pasar, y pedirte leche otra vez sin buscarte.</p>
+        <h3 data-i18n="howSticker">El sticker viaja con la leche</h3>
+        <p data-i18n="howStickerText">Cuando le das un vaso con el sticker, el cliente se lo lleva a casa. Si le gusta, puede escanear y volver a encontrarte. Cada vaso es un recordatorio.</p>
+        <h3 data-i18n="howMore">Más clientes, menos caminar</h3>
+        <p data-i18n="howMoreText">La gente que te ve y escanea puede volver. La gente que ve tu gorra o camiseta te encuentra en la calle. Menos tiempo buscando, más tiempo vendiendo.</p>
+      </div>
+
       <div class="cta-row">
         <a href="https://wa.me/50233695266?text=Hola%20-%20quiero%20merch%20de%20Cabrero%20App" class="cta" target="_blank" rel="noopener" data-i18n="merchCta">Pedir por WhatsApp</a>
       </div>
@@ -132,5 +169,11 @@
   </footer>
 
   <script src="script.js?v=20261224"></script>
+
+  <script>
+    document.getElementById('whyBtn').addEventListener('click', function() {
+      document.getElementById('whyPanel').classList.toggle('open');
+    });
+  </script>
 </body>
 </html>
