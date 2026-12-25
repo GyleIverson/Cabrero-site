@@ -175,7 +175,15 @@
 
     function getT() { return texts[currentLang] || texts.es; }
 
+    function setSpotsLabel() {
+      const tr = getT();
+      const spotsLabel = document.querySelector('#spotsCounter [data-i18n="spotsLeft"]');
+      if (spotsLabel && tr.spotsLeft) spotsLabel.textContent = tr.spotsLeft;
+    }
+
+
     function showUnregistered() {
+      setSpotsLabel();
       currentState = 'unregistered';
       const tr = getT();
       headlineEl.textContent = tr.unregTitle;
@@ -191,6 +199,7 @@
     }
 
     function showYoureIn(email) {
+      setSpotsLabel();
       currentState = 'youreIn';
       currentEmail = email;
       const tr = getT();
@@ -212,6 +221,7 @@
     }
 
     function showWelcome(email) {
+      setSpotsLabel();
       currentState = 'welcome';
       currentEmail = email;
       const tr = getT();
@@ -227,6 +237,7 @@
     }
 
     function showUnregisteredDone() {
+      setSpotsLabel();
       currentState = 'unregisteredDone';
       const tr = getT();
       headlineEl.textContent = tr.unregisteredTitle;
