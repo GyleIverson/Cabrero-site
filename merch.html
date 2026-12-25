@@ -4,71 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merch – Cabrero App</title>
-  <meta name="description" content="Gorras, camisetas y stickers de Cabrero App.">
+  <meta name="description" content="Gorras, camisetas, chalecos y stickers de Cabrero App.">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .merch-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    @media (min-width: 640px) {
-      .merch-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .merch-item {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .merch-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #fafafa;
-    }
-    .merch-item .info {
-      padding: 1.2rem;
-    }
-    .merch-item h3 {
-      margin-bottom: 0.3rem;
-      color: var(--primary-dark);
-    }
-    .merch-item p {
-      color: var(--gray);
-      font-size: 0.95rem;
-    }
-    .price {
-      font-weight: 600;
-      color: var(--primary-dark);
-      margin-top: 0.5rem;
-    }
+    .merch-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+    @media (min-width: 640px) { .merch-grid { grid-template-columns: 1fr 1fr; } }
+    .merch-item { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .merch-item img { width: 100%; height: auto; display: block; background: #fafafa; }
+    .merch-item .info { padding: 1.2rem; }
+    .merch-item h3 { margin-bottom: 0.3rem; color: var(--primary-dark); }
+    .merch-item p { color: var(--gray); font-size: 0.95rem; }
+    .price { font-weight: 600; color: var(--primary-dark); margin-top: 0.5rem; }
     .cta-row { text-align: center; margin: 2rem 0; }
-    .why-btn {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      margin: 1.5rem auto;
-      padding: 0.8rem 1.2rem;
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .why-panel {
-      max-width: 680px;
-      margin: 0 auto 2rem;
-      padding: 0 1rem;
-      display: none;
-    }
+    .why-btn { display: block; width: 100%; max-width: 400px; margin: 1.5rem auto; padding: 0.8rem 1.2rem; background: var(--primary); color: #000; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .why-panel { max-width: 680px; margin: 0 auto 2rem; padding: 0 1rem; display: none; }
     .why-panel.open { display: block; }
     .why-panel h3 { margin-top: 1.2rem; margin-bottom: 0.4rem; }
     .why-panel p { margin-bottom: 0.8rem; line-height: 1.5; }
-
+    .flip-wrap { position: relative; }
+    .flip-btn { position: absolute; bottom: 12px; right: 12px; width: 48px; height: 48px; background: rgba(0,0,0,0.7); border: 2px solid #6ecf9a; border-radius: 50% 50% 50% 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .flip-btn::after { content: ""; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 12px solid #6ecf9a; transform: rotate(-45deg); }
+    .kit { background: #f8f8f8; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+    .kit h3 { margin-bottom: 0.5rem; }
+    .kit ul { margin: 0.5rem 0 0.5rem 1.2rem; }
+    .kit .badge { display: inline-block; background: #6ecf9a; color: #000; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px; margin-left: 0.5rem; }
   </style>
 </head>
 <body>
@@ -85,13 +44,14 @@
   <section class="hero">
     <div class="container">
       <h1 data-i18n="merchTitle">Merch</h1>
-      <p class="subtitle" data-i18n="merchSubtitle">Gorras, camisetas y stickers para cabreros.</p>
+      <p class="subtitle" data-i18n="merchSubtitle">Gorras, camisetas, chalecos y stickers para cabreros.</p>
     </div>
   </section>
 
   <section>
     <div class="container">
       <div class="merch-grid">
+        <!-- Cap -->
         <div class="merch-item">
           <img src="merch/cap.png" alt="Gorra Cabrero App">
           <div class="info">
@@ -101,33 +61,43 @@
           </div>
         </div>
 
+        <!-- Shirt 1: ¿Tienes Leche? -->
         <div class="merch-item">
-          <img src="merch/tee-pocket.png" alt="Camiseta con bolsillo">
-          <div class="info">
-            <h3 data-i18n="merchTeePocket">Camiseta con bolsillo</h3>
-            <p data-i18n="merchTeePocketDesc">Frente de ambas camisetas: logo y texto en el bolsillo. Tallas S, M, L, XL, XXL.</p>
-            <p class="price" data-i18n="merchTeePocketPrice">Q 120</p>
+          <div class="flip-wrap" data-back="merch/tee-tienes-leche.jpg" data-front="merch/tee-pocket.png">
+            <img src="merch/tee-tienes-leche.jpg" alt="Camiseta ¿Tienes Leche?" class="flip-img">
+            <button class="flip-btn" aria-label="Ver frente"></button>
           </div>
-        </div>
-
-        <div class="merch-item">
-          <img src="merch/tee-tienes-leche.jpg" alt="Camiseta ¿Tienes Leche?">
           <div class="info">
             <h3 data-i18n="merchTeeLeche">Camiseta ¿Tienes Leche?</h3>
-            <p data-i18n="merchTeeLecheDesc">Espalda con “¿Tienes Leche? de cabra” y QR. Tallas S, M, L, XL, XXL.</p>
+            <p data-i18n="merchTeeLecheDesc">Espalda con “¿Tienes Leche? de cabra” y QR. Frente con logo en el bolsillo. Tallas S, M, L, XL, XXL.</p>
             <p class="price" data-i18n="merchTeeLechePrice">Q 120</p>
           </div>
         </div>
 
+        <!-- Shirt 2: GOAT MILK? -->
         <div class="merch-item">
-          <img src="merch/tee-goat-milk.jpg" alt="Camiseta GOAT MILK?">
+          <div class="flip-wrap" data-back="merch/tee-goat-milk.jpg" data-front="merch/tee-pocket.png">
+            <img src="merch/tee-goat-milk.jpg" alt="Camiseta GOAT MILK?" class="flip-img">
+            <button class="flip-btn" aria-label="Ver frente"></button>
+          </div>
           <div class="info">
             <h3 data-i18n="merchTeeGoat">Camiseta GOAT MILK?</h3>
-            <p data-i18n="merchTeeGoatDesc">Espalda con “GOAT MILK?” y QR. Tallas S, M, L, XL, XXL.</p>
+            <p data-i18n="merchTeeGoatDesc">Espalda con “GOAT MILK?” y QR. Frente con logo en el bolsillo. Tallas S, M, L, XL, XXL.</p>
             <p class="price" data-i18n="merchTeeGoatPrice">Q 120</p>
           </div>
         </div>
 
+        <!-- Vest -->
+        <div class="merch-item">
+          <img src="merch/vest-leche.jpg" alt="Chaleco para cabra">
+          <div class="info">
+            <h3 data-i18n="merchVest">Chaleco para cabra</h3>
+            <p data-i18n="merchVestDesc">Chaleco negro con logo y mensaje. Mismos mensajes que las camisetas, con QR. Solo hombros y cuello — las cabras no necesitan más.</p>
+            <p class="price" data-i18n="merchVestPrice">Q 150</p>
+          </div>
+        </div>
+
+        <!-- Sticker -->
         <div class="merch-item">
           <img src="merch/sticker.jpg" alt="Sticker para vasos">
           <div class="info">
@@ -138,19 +108,46 @@
         </div>
       </div>
 
-      
+      <!-- Starter Kits -->
+      <div class="kit">
+        <h3 data-i18n="kitBasicTitle">Kit básico <span class="badge" data-i18n="kitFreeBadge">Gratis para los primeros 20 testers</span></h3>
+        <ul>
+          <li data-i18n="kitBasic1">Gorra</li>
+          <li data-i18n="kitBasic2">Camiseta a elección</li>
+          <li data-i18n="kitBasic3">250 stickers personales</li>
+        </ul>
+        <p data-i18n="kitBasicNote">Los primeros 20 cabreros en registrarse como testers reciben el kit gratis y la app gratis de por vida.</p>
+      </div>
+
+      <div class="kit">
+        <h3 data-i18n="kitPremiumTitle">Kit premium</h3>
+        <ul>
+          <li data-i18n="kitPremium1">Gorra</li>
+          <li data-i18n="kitPremium2">Camiseta a elección</li>
+          <li data-i18n="kitPremium3">500 stickers personales</li>
+          <li data-i18n="kitPremium4">1 chaleco para cabra</li>
+        </ul>
+        <p class="price" data-i18n="kitPremiumPrice">Q 350</p>
+      </div>
+
       <button class="why-btn" id="whyBtn" data-i18n="whyBtn">¿Por qué usar merch?</button>
       <div class="why-panel" id="whyPanel">
         <h3 data-i18n="howSeeYou">Te ven de lejos</h3>
         <p data-i18n="howSeeYouText">La gorra y la camiseta con el logo hacen que la gente te reconozca mientras caminas. No tienen que preguntar si vendes leche — ya lo ven.</p>
         <h3 data-i18n="howScan">Escanean y te encuentran después</h3>
-        <p data-i18n="howScanText">El código QR en la espalda de la camiseta y en el sticker del vaso lleva a esta página. El cliente puede guardar el enlace, ver cuándo sueles pasar, y pedirte leche otra vez sin buscarte.</p>
+        <p data-i18n="howScanText">El código QR en la espalda de la camiseta y en el sticker del vaso lleva a cabrero.app. El cliente puede guardar el enlace, ver cuándo sueles pasar, y pedirte leche otra vez sin buscarte.</p>
         <h3 data-i18n="howSticker">El sticker viaja con la leche</h3>
         <p data-i18n="howStickerText">Cuando le das un vaso con el sticker, el cliente se lo lleva a casa. Si le gusta, puede escanear y volver a encontrarte. Cada vaso es un recordatorio.</p>
         <h3 data-i18n="howMore">Más clientes, menos caminar</h3>
         <p data-i18n="howMoreText">La gente que te ve y escanea puede volver. La gente que ve tu gorra o camiseta te encuentra en la calle. Menos tiempo buscando, más tiempo vendiendo.</p>
+        <div class="cta-row">
+          <a href="tester.html" class="cta" data-i18n="ctaTester">Sé un tester</a>
+        </div>
       </div>
 
+      <div class="cta-row">
+        <a href="tester.html" class="cta" data-i18n="ctaTester">Sé un tester</a>
+      </div>
       <div class="cta-row">
         <a href="https://wa.me/50233695266?text=Hola%20-%20quiero%20merch%20de%20Cabrero%20App" class="cta" target="_blank" rel="noopener" data-i18n="merchCta">Pedir por WhatsApp</a>
       </div>
@@ -168,11 +165,19 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261224"></script>
-
+  <script src="script.js?v=20261225"></script>
   <script>
     document.getElementById('whyBtn').addEventListener('click', function() {
       document.getElementById('whyPanel').classList.toggle('open');
+    });
+    document.querySelectorAll('.flip-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const wrap = this.parentElement;
+        const img = wrap.querySelector('.flip-img');
+        const back = wrap.dataset.back;
+        const front = wrap.dataset.front;
+        img.src = img.src.includes('tee-pocket') ? back : front;
+      });
     });
   </script>
 </body>
