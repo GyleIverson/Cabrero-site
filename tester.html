@@ -315,20 +315,42 @@
 
     
     // Free kit spots counter
+    const SPOTS_LIMIT = 20;
     async function updateSpots() {
       try {
-        const { count, error } = await supabaseClient
-          .from('beta_testers')
-          .select('*', { count: 'exact', head: true })
-          .is('unregistered_at', null);
+        const { data, error } = await supabaseClient.rpc('count_active_testers');
         if (error) throw error;
-        const used = count || 0;
-        const left = Math.max(0, 20 - used);
+        const used = data || 0;
+        const left = Math.max(0, SPOTS_LIMIT - used);
         document.getElementById('spotsNum').textContent = left;
+        if (left === 0) showClosed();
       } catch (e) {
         console.error('spots count error', e);
         document.getElementById('spotsNum').textContent = '?';
       }
+    }
+
+    function showClosed() {
+      const googleBtn = document.getElementById('googleBtn');
+      if (googleBtn) {
+        googleBtn.disabled = true;
+        googleBtn.style.position = 'relative';
+        googleBtn.style.opacity = '0.5';
+        googleBtn.style.pointerEvents = 'none';
+        // Big red X overlay
+        const x = document.createElement('div');
+        x.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#c62828;font-weight:900;pointer-events:none;';
+        x.textContent = '✕';
+        googleBtn.style.position = 'relative';
+        googleBtn.appendChild(x);
+      }
+      const note = document.createElement('p');
+      note.style.cssText = 'margin-top:1rem;color:#c62828;font-weight:600;';
+      note.setAttribute('data-i18n', 'spotsFull');
+      note.textContent = currentLang === 'en'
+        ? 'We have reached the number of early testers. After we finish the early tests, everyone can get the App from Google Play.'
+        : 'Hemos alcanzado el número de testers iniciales. Después de terminar las pruebas, todos podrán obtener la App en Google Play.';
+      document.getElementById('spotsCounter').after(note);
     }
 
     async function init() {
