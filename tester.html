@@ -138,7 +138,8 @@
         unregisteredBody: "Ya no estás registrado. Gracias por tu interés.",
         error: "Algo salió mal. Intenta de nuevo o escríbenos por WhatsApp.",
         signOut: "Usar otra cuenta",
-        closeFallback: "Si el botón no cierra la pestaña, ciérrala tú mismo."
+        closeFallback: "Si el botón no cierra la pestaña, ciérrala tú mismo.",
+        spotsLeft: "Lugares gratis restantes:"
       },
       en: {
         unregTitle: "Be a Tester",
@@ -162,7 +163,8 @@
         unregisteredBody: "You are no longer registered. Thank you for your interest.",
         error: "Something went wrong. Please try again or contact us on WhatsApp.",
         signOut: "Use a different account",
-        closeFallback: "If the button doesn’t close the tab, close it yourself."
+        closeFallback: "If the button doesn’t close the tab, close it yourself.",
+        spotsLeft: "Free spots remaining:"
       }
     };
 
@@ -194,6 +196,12 @@
       const tr = getT();
       headlineEl.textContent = tr.youreInTitle;
       sublineEl.textContent = tr.youreInSub;
+      // Decrement displayed spots by 1 for this new registration
+      const spotsEl = document.getElementById('spotsNum');
+      if (spotsEl && spotsEl.textContent !== '—' && spotsEl.textContent !== '?') {
+        const current = parseInt(spotsEl.textContent, 10);
+        if (!isNaN(current) && current > 0) spotsEl.textContent = current - 1;
+      }
       noteLineEl.innerHTML = '';
       extraLineEl.style.display = 'none';
       statusEl.innerHTML = `<span class="success">${tr.youreInBody.replace('{email}', email)}</span>`;
@@ -239,6 +247,9 @@
         const key = el.getAttribute('data-i18n');
         if (tr[key]) el.textContent = tr[key];
       });
+      // Update spots label
+      const spotsLabel = document.querySelector('#spotsCounter [data-i18n="spotsLeft"]');
+      if (spotsLabel && tr.spotsLeft) spotsLabel.textContent = tr.spotsLeft;
       document.querySelectorAll('.lang-switch button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === currentLang);
       });
