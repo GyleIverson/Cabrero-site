@@ -142,7 +142,8 @@
 
       client.rpc('log_qr_scan', {
         p_qr_code: qrCode,
-        p_user_agent: navigator.userAgent || null
+        p_user_agent: navigator.userAgent || null,
+        p_source: source
       }).then(async ({ data: scanId, error }) => {
         if (error) {
           console.error('log_qr_scan', error);
