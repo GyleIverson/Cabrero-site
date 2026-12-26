@@ -170,8 +170,12 @@
       let html = `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
 
       if (row.typical_days && row.typical_days.length) {
-        const dayMap = { Sun: 'Dom', Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb' };
-        const order = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        const dayMap = currentLang === 'en'
+          ? { Sun: 'Sun', Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat' }
+          : { Sun: 'Dom', Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb' };
+        const order = currentLang === 'en'
+          ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+          : ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
         const es = row.typical_days.map(d => dayMap[d] || d);
         es.sort((a, b) => order.indexOf(a) - order.indexOf(b));
         html += `<p class="days">${t('usually')}: ${es.join(', ')}</p>`;
