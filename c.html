@@ -96,7 +96,11 @@
       let html = `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
 
       if (row.typical_days && row.typical_days.length) {
-        html += `<p class="days">Suele vender: ${row.typical_days.join(', ')}</p>`;
+        const dayMap = { Sun: 'Dom', Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb' };
+        const order = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        const es = row.typical_days.map(d => dayMap[d] || d);
+        es.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        html += `<p class="days">Suele vender: ${es.join(', ')}</p>`;
       }
 
       if (drinkerGeo && row.distance_km != null) {
