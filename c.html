@@ -218,7 +218,7 @@
         setStatus('Registrado');
 
         if (scanId) {
-          ctaEl.href = 'https://leche.dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId);
+          ctaEl.href = 'https://leche.dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId) + '&lang=' + currentLang;
         }
 
         const geo = await Promise.race([
