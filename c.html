@@ -102,6 +102,13 @@
         es.sort((a, b) => order.indexOf(a) - order.indexOf(b));
         html += `<p class="days">Suele vender: ${es.join(', ')}</p>`;
       }
+      if (row.whatsapp) {
+        const wa = row.whatsapp.replace(/\D/g, '');
+        html += `<p class="wa"><a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp: ${row.whatsapp}</a></p>`;
+      }
+      if (row.schedule_note) {
+        html += `<p class="note">${row.schedule_note}</p>`;
+      }
 
       if (drinkerGeo && row.distance_km != null) {
         const km = Math.round(row.distance_km);
