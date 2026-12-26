@@ -44,7 +44,7 @@
     <div id="content">
       <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
     </div>
-    <a class="cta" href="https://dondecabrero.app" id="cta">Ver el mapa</a>
+    <a class="cta" href="https://leche.dondecabrero.app" id="cta">Ver el mapa</a>
     <p class="small" id="status"></p>
   </div>
 
@@ -172,7 +172,7 @@
         setStatus('Registrado');
 
         if (scanId) {
-          ctaEl.href = 'https://dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId);
+          ctaEl.href = 'https://leche.dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId);
         }
 
         const geo = await Promise.race([
