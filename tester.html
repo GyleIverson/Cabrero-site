@@ -328,6 +328,7 @@
           return;
         }
         showUnregisteredDone();
+        await updateSpots();
         await supabaseClient.auth.signOut();
       } catch (e) {
         console.error(e);
