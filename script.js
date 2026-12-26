@@ -1,6 +1,10 @@
 // Simple bilingual switcher for Cabrero App promo site
 const translations = {
   es: {
+    gateTitle: "¿Qué buscas?",
+    gateBody: "Elige para ir al sitio correcto.",
+    gateSell: "Vendo leche de cabra",
+    gateBuy: "Quiero leche de cabra",
     title: "Cabrero App",
     subtitle: "Menos caminar. Más clientes. Más ventas.",
     heroPitch: "Menos caminar.<br>Más clientes.<br>Más ventas.<br>Consigue la Cabrero App.",
@@ -91,6 +95,10 @@ const translations = {
     faq3a: "Actualmente en Ciudad de Guatemala y áreas cercanas donde hay cabreros vendiendo leche de cabra fresca."
   },
   en: {
+    gateTitle: "What are you looking for?",
+    gateBody: "Choose to go to the right site.",
+    gateSell: "I sell goat milk",
+    gateBuy: "I want goat milk",
     title: "Cabrero App",
     subtitle: "Less walking. More customers. More money.",
     heroPitch: "Less walking.<br>More customers.<br>More money.<br>Get the Cabrero App.",
