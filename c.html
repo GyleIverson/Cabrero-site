@@ -54,7 +54,7 @@
 </head>
 <body>
   <header>
-    <img src="logo-edgy.svg" alt="Cabrero App" class="logo">
+    <img src="/logo-edgy.svg" alt="Cabrero App" class="logo">
     <div class="lang-btns">
       <button data-lang="es" class="active">ES</button>
       <button data-lang="en">EN</button>
@@ -71,23 +71,49 @@
 
   
   <script>
-    const ctaTexts = { es: 'Encuentra cabreros ahora', en: 'Find cabreros now' };
+    const T = {
+      es: {
+        cta: 'Encuentra cabreros ahora',
+        ctaFar: 'Ver cabreros cercanos',
+        intro: 'Encuentra leche de cabra fresca cerca de ti.',
+        notFound: 'No encontramos este cabrero.',
+        thisCabrero: 'Este cabrero',
+        notSelling: 'No está vendiendo ahora',
+        selling: 'Está vendiendo ahora',
+        paused: 'Está en pausa',
+        usually: 'Suele vender',
+        nearest: 'Punto reciente más cercano',
+        far: (km) => `Este cabrero está a unos ${km} km.<br>Mira el mapa para ver si hay otros más cerca.<br>Si conoces cabreros cerca de ti, compárteles la app.`
+      },
+      en: {
+        cta: 'Find cabreros now',
+        ctaFar: 'See nearby cabreros',
+        intro: 'Find fresh goat milk near you.',
+        notFound: 'We could not find this cabrero.',
+        thisCabrero: 'This cabrero',
+        notSelling: 'Not selling right now',
+        selling: 'Selling right now',
+        paused: 'On pause',
+        usually: 'Usually sells',
+        nearest: 'Nearest recent point',
+        far: (km) => `This cabrero is about ${km} km away.<br>Check the map for others closer.<br>If you know cabreros near you, share the app with them.`
+      }
+    };
     let currentLang = 'es';
+    function t(key) { return T[currentLang][key]; }
     function setLang(lang) {
       currentLang = lang;
       document.querySelectorAll('.lang-btns button').forEach(b => {
         b.classList.toggle('active', b.dataset.lang === lang);
       });
       const cta = document.getElementById('cta');
-      if (cta) cta.textContent = ctaTexts[lang];
-      // Pass lang to PWA
-      const base = 'https://leche.dondecabrero.app';
-      const params = new URLSearchParams(cta.search || '');
-      params.set('lang', lang);
-      // preserve qr_scan if present
+      if (cta && !cta.dataset.far) cta.textContent = t('cta');
+      const msg = document.getElementById('msg');
+      if (msg) msg.textContent = t('intro');
       const existing = new URL(cta.href);
       existing.searchParams.set('lang', lang);
       cta.href = existing.toString();
+      if (window._lastRow) renderStatus(window._lastRow, window._lastGeo);
     }
     document.querySelectorAll('.lang-btns button').forEach(b => {
       b.addEventListener('click', () => setLang(b.dataset.lang));
@@ -123,20 +149,22 @@
     function setStatus(text) { statusEl.textContent = text; }
 
     function renderStatus(row, drinkerGeo) {
+      window._lastRow = row;
+      window._lastGeo = drinkerGeo;
       if (!row) {
-        contentEl.innerHTML = '<p>No encontramos este cabrero.</p>';
+        contentEl.innerHTML = '<p>' + t('notFound') + '</p>';
         return;
       }
 
-      const name = row.display_name || 'Este cabrero';
+      const name = row.display_name || t('thisCabrero');
       let statusClass = 'inactive';
-      let statusText = 'No está vendiendo ahora';
+      let statusText = t('notSelling');
       if (row.status === 'selling') {
         statusClass = 'selling';
-        statusText = 'Está vendiendo ahora';
+        statusText = t('selling');
       } else if (row.status === 'paused') {
         statusClass = 'paused';
-        statusText = 'Está en pausa';
+        statusText = t('paused');
       }
 
       let html = `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
@@ -146,7 +174,7 @@
         const order = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
         const es = row.typical_days.map(d => dayMap[d] || d);
         es.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-        html += `<p class="days">Suele vender: ${es.join(', ')}</p>`;
+        html += `<p class="days">${t('usually')}: ${es.join(', ')}</p>`;
       }
       if (row.whatsapp) {
         const wa = row.whatsapp.replace(/\D/g, '');
@@ -159,14 +187,11 @@
       if (drinkerGeo && row.distance_km != null) {
         const km = Math.round(row.distance_km);
         if (km > 25) {
-          html += `<div class="far">
-            Este cabrero está a unos ${km} km.
-            <br>Mira el mapa para ver si hay otros más cerca.
-            <br>Si conoces cabreros cerca de ti, compárteles la app.
-          </div>`;
-          ctaEl.textContent = 'Ver cabreros cercanos';
+          html += `<div class="far">${t('far')(km)}</div>`;
+          ctaEl.textContent = t('ctaFar');
+          ctaEl.dataset.far = '1';
         } else if (row.nearest_lat != null) {
-          html += `<p class="near">Punto reciente más cercano: ~${km} km</p>`;
+          html += `<p class="near">${t('nearest')}: ~${km} km</p>`;
         }
       }
 
