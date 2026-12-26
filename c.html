@@ -66,7 +66,7 @@
       <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
     </div>
     <a class="cta" href="https://leche.dondecabrero.app" id="cta" data-i18n-cta="cta">Find cabreros now</a>
-    <p class="small" id="status"></p>
+    
   </div>
 
   
@@ -143,10 +143,10 @@
     const qrCode = getQrCode();
     const source = getSource();
     const contentEl = document.getElementById('content');
-    const statusEl = document.getElementById('status');
+    
     const ctaEl = document.getElementById('cta');
 
-    function setStatus(text) { statusEl.textContent = text; }
+    
 
     function renderStatus(row, drinkerGeo) {
       window._lastRow = row;
@@ -199,7 +199,7 @@
     }
 
     if (!qrCode) {
-      setStatus('');
+      
     } else {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       let currentScanId = null;
@@ -236,11 +236,11 @@
       }).then(async ({ data: scanId, error }) => {
         if (error) {
           console.error('log_qr_scan', error);
-          setStatus('Error al registrar');
+          
           return;
         }
         currentScanId = scanId;
-        setStatus('Registrado');
+        
 
         if (scanId) {
           ctaEl.href = 'https://leche.dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId) + '&lang=' + currentLang;
@@ -268,13 +268,13 @@
 
         if (stErr) {
           console.error(stErr);
-          setStatus('Registrado (sin estado)');
+          
           return;
         }
 
         const row = Array.isArray(rows) ? rows[0] : rows;
         renderStatus(row, geo);
-        setStatus(geo ? 'Registrado + ubicación' : 'Registrado');
+        
       });
     }
   </script>
