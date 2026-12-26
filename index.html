@@ -234,6 +234,7 @@
   var gate = document.getElementById('gate');
   if (!stored) {
     gate.style.display = 'flex';
+    if (window.setLanguage) window.setLanguage('es');
   }
   // Lang toggle inside gate
   var gateLang = document.querySelectorAll('.gate-lang button');

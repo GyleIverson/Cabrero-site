@@ -216,5 +216,6 @@ document.querySelectorAll('.lang-switch button').forEach(btn => {
 });
 
 // Init
+window.setLanguage = setLanguage;
 const saved = localStorage.getItem('cabrero-lang') || 'es';
 setLanguage(saved);
