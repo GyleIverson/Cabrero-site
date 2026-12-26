@@ -63,6 +63,7 @@
     }
 
     const qrCode = getQrCode();
+    const source = new URLSearchParams(location.search).get('src') || null;
     const contentEl = document.getElementById('content');
     const statusEl = document.getElementById('status');
     const ctaEl = document.getElementById('cta');
