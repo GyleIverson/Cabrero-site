@@ -55,15 +55,21 @@
 
     function getQrCode() {
       const path = location.pathname;
-      const m = path.match(/\/c\/(\d+)/);
-      if (m) return parseInt(m[1], 10);
+      const m = path.match(/\/([cvs])\/(\d+)/);
+      if (m) return parseInt(m[2], 10);
       const q = new URLSearchParams(location.search).get('id');
       if (q && /^\d+$/.test(q)) return parseInt(q, 10);
       return null;
     }
 
+    function getSource() {
+      const m = location.pathname.match(/\/([cvs])\/\d+/);
+      if (m) return { c: 'cup', v: 'vest', s: 'shirt' }[m[1]] || null;
+      return new URLSearchParams(location.search).get('src') || null;
+    }
+
     const qrCode = getQrCode();
-    const source = new URLSearchParams(location.search).get('src') || null;
+    const source = getSource();
     const contentEl = document.getElementById('content');
     const statusEl = document.getElementById('status');
     const ctaEl = document.getElementById('cta');
