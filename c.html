@@ -127,7 +127,7 @@
 
     function getQrCode() {
       const path = location.pathname;
-      const m = path.match(/\/([cvs])\/(\d+)/);
+      const m = path.match(/\/([cvsp])\/(\d+)/);
       if (m) return parseInt(m[2], 10);
       const q = new URLSearchParams(location.search).get('id');
       if (q && /^\d+$/.test(q)) return parseInt(q, 10);
@@ -135,8 +135,8 @@
     }
 
     function getSource() {
-      const m = location.pathname.match(/\/([cvs])\/\d+/);
-      if (m) return { c: 'cup', v: 'vest', s: 'shirt' }[m[1]] || null;
+      const m = location.pathname.match(/\/([cvsp])\/\d+/);
+      if (m) return { c: 'cup', v: 'vest', s: 'shirt', p: 'phone' }[m[1]] || null;
       return new URLSearchParams(location.search).get('src') || null;
     }
 
