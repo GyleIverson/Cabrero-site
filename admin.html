@@ -204,14 +204,16 @@
       });
     };
 
+    document.getElementById('channel').addEventListener('change', () => {
+      const isSurvey = document.getElementById('channel').value === 'survey';
+      document.getElementById('surveyTypeRow').style.display = isSurvey ? '' : 'none';
+      document.querySelectorAll('.lang-block .row').forEach(r => r.style.display = isSurvey ? 'none' : '');
+    });
+
     function clearForm() {
       document.getElementById('editId').value = '';
-      document.getElementById('channel').addEventListener('change', () => {
-        const isSurvey = document.getElementById('channel').value === 'survey';
-        document.getElementById('surveyTypeRow').style.display = isSurvey ? '' : 'none';
-        document.querySelectorAll('.lang-block .row').forEach(r => r.style.display = isSurvey ? 'none' : '');
-      });
       document.getElementById('channel').value = 'humor';
+      document.getElementById('channel').dispatchEvent(new Event('change'));
       document.getElementById('role').value = 'both';
       document.getElementById('weight').value = '1';
       document.getElementById('startsAt').value = '';
