@@ -115,7 +115,14 @@
           </div>
           <div>
             <label>Weight</label>
-            <input type="number" id="weight" value="1" min="1">
+            <input type="number" id="weight" value="1" min="1" max="3">
+          </div>
+          <div id="surveyTypeRow" style="display:none">
+            <label>Survey type</label>
+            <select id="surveyType">
+              <option value="scale">scale (1-5)</option>
+              <option value="binary">binary (no/yes)</option>
+            </select>
           </div>
         </div>
         <div class="row">
@@ -199,6 +206,11 @@
 
     function clearForm() {
       document.getElementById('editId').value = '';
+      document.getElementById('channel').addEventListener('change', () => {
+        const isSurvey = document.getElementById('channel').value === 'survey';
+        document.getElementById('surveyTypeRow').style.display = isSurvey ? '' : 'none';
+        document.querySelectorAll('.lang-block .row').forEach(r => r.style.display = isSurvey ? 'none' : '');
+      });
       document.getElementById('channel').value = 'humor';
       document.getElementById('role').value = 'both';
       document.getElementById('weight').value = '1';
@@ -282,6 +294,8 @@
           const trs = translationsOf(row);
           document.getElementById('editId').value = row.id;
           document.getElementById('channel').value = row.channel;
+          document.getElementById('surveyType').value = row.survey_type || 'scale';
+          document.getElementById('channel').dispatchEvent(new Event('change'));
           document.getElementById('role').value = row.role;
           document.getElementById('weight').value = row.weight;
           document.getElementById('startsAt').value = toLocalInput(row.starts_at);
@@ -325,6 +339,7 @@
       const { error } = await sb.rpc('upsert_ad_content', {
         p_id: id,
         p_channel: document.getElementById('channel').value,
+        p_survey_type: document.getElementById('channel').value === 'survey' ? document.getElementById('surveyType').value : null,
         p_role: document.getElementById('role').value,
         p_weight: parseInt(document.getElementById('weight').value, 10) || 1,
         p_active: true,
