@@ -50,6 +50,9 @@
     }
     .small { font-size: 0.85rem; color: #666; margin-top: 1.5rem; min-height: 1.2em; }
     .wa a { color: var(--brand); }
+    .love-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0.5rem 0; }
+    .love-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 0; line-height: 1; }
+    .love-badge { font-size: 14px; color: #ef4444; }
   </style>
 </head>
 <body>
@@ -66,10 +69,8 @@
       <p id="msg">Encuentra leche de cabra fresca cerca de ti.</p>
     </div>
     <a class="cta" href="https://leche.dondecabrero.app" id="cta" data-i18n-cta="cta">Find cabreros now</a>
-    
   </div>
 
-  
   <script>
     const T = {
       es: {
@@ -83,7 +84,8 @@
         paused: 'Está en pausa',
         usually: 'Suele vender',
         nearest: 'Punto reciente más cercano',
-        far: (km) => `Este cabrero está a unos ${km} km.<br>Mira el mapa para ver si hay otros más cerca.<br>Si conoces cabreros cerca de ti, compárteles la app.`
+        far: (km) => `Este cabrero está a unos ${km} km.<br>Mira el mapa para ver si hay otros más cerca.<br>Si conoces cabreros cerca de ti, compárteles la app.`,
+        signInToLove: 'Inicia sesión para amar a este cabrero'
       },
       en: {
         cta: 'Find cabreros now',
@@ -96,7 +98,8 @@
         paused: 'On pause',
         usually: 'Usually sells',
         nearest: 'Nearest recent point',
-        far: (km) => `This cabrero is about ${km} km away.<br>Check the map for others closer.<br>If you know cabreros near you, share the app with them.`
+        far: (km) => `This cabrero is about ${km} km away.<br>Check the map for others closer.<br>If you know cabreros near you, share the app with them.`,
+        signInToLove: 'Sign in to love this cabrero'
       }
     };
     let currentLang = 'es';
@@ -143,10 +146,7 @@
     const qrCode = getQrCode();
     const source = getSource();
     const contentEl = document.getElementById('content');
-    
     const ctaEl = document.getElementById('cta');
-
-    
 
     function renderStatus(row, drinkerGeo) {
       window._lastRow = row;
@@ -167,7 +167,12 @@
         statusText = t('paused');
       }
 
-      let html = `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
+      const love = row.love_count || 0;
+      const heart = '<button class="love-btn" id="loveBtn" title="' + t('signInToLove') + '">🤍</button>';
+      const badge = love > 0 ? '<span class="love-badge" id="loveBadge">♥ ' + love + '</span>' : '<span class="love-badge" id="loveBadge" style="display:none;"></span>';
+
+      let html = '<div class="love-row">' + heart + badge + '</div>';
+      html += `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
 
       if (row.typical_days && row.typical_days.length) {
         const dayMap = currentLang === 'en'
@@ -200,10 +205,36 @@
       }
 
       contentEl.innerHTML = html;
+
+      // Heart click: sign-in required
+      const loveBtn = document.getElementById('loveBtn');
+      if (loveBtn && row.cabrero_id) {
+        loveBtn.onclick = async () => {
+          const { data: { session } } = await client.auth.getSession();
+          if (!session || session.user.is_anonymous) {
+            alert(t('signInToLove'));
+            return;
+          }
+          const { data, error } = await client.rpc('toggle_favorite', { p_cabrero_id: row.cabrero_id });
+          if (error) {
+            console.error(error);
+            return;
+          }
+          const nowFav = !!data;
+          loveBtn.textContent = nowFav ? '❤️' : '🤍';
+          const badgeEl = document.getElementById('loveBadge');
+          if (badgeEl) {
+            const current = parseInt((badgeEl.textContent || '').replace(/\D/g, '') || '0', 10);
+            const next = nowFav ? current + 1 : Math.max(0, current - 1);
+            badgeEl.textContent = next > 0 ? '♥ ' + next : '';
+            badgeEl.style.display = next > 0 ? '' : 'none';
+          }
+        };
+      }
     }
 
     if (!qrCode) {
-      
+      // nothing
     } else {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       let currentScanId = null;
@@ -217,7 +248,6 @@
         );
       });
 
-      // Mark opened_app when the CTA is clicked (works even for anonymous)
       ctaEl.addEventListener('click', async (e) => {
         if (!currentScanId) return;
         e.preventDefault();
@@ -240,11 +270,9 @@
       }).then(async ({ data: scanId, error }) => {
         if (error) {
           console.error('log_qr_scan', error);
-          
           return;
         }
         currentScanId = scanId;
-        
 
         if (scanId) {
           ctaEl.href = 'https://leche.dondecabrero.app/?qr_scan=' + encodeURIComponent(scanId) + '&lang=' + currentLang;
@@ -272,13 +300,11 @@
 
         if (stErr) {
           console.error(stErr);
-          
           return;
         }
 
         const row = Array.isArray(rows) ? rows[0] : rows;
         renderStatus(row, geo);
-        
       });
     }
   </script>
