@@ -52,7 +52,7 @@
     .wa a { color: var(--brand); }
     .love-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0.5rem 0; }
     .love-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 0; line-height: 1; }
-    .love-badge { font-size: 14px; color: #ef4444; }
+    .love-msg { display: none; font-size: 13px; color: #666; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -85,7 +85,7 @@
         usually: 'Suele vender',
         nearest: 'Punto reciente más cercano',
         far: (km) => `Este cabrero está a unos ${km} km.<br>Mira el mapa para ver si hay otros más cerca.<br>Si conoces cabreros cerca de ti, compárteles la app.`,
-        signInToLove: 'Inicia sesión para amar a este cabrero'
+        signInToLove: 'Inicia sesión para guardar favoritos.'
       },
       en: {
         cta: 'Find cabreros now',
@@ -99,7 +99,7 @@
         usually: 'Usually sells',
         nearest: 'Nearest recent point',
         far: (km) => `This cabrero is about ${km} km away.<br>Check the map for others closer.<br>If you know cabreros near you, share the app with them.`,
-        signInToLove: 'Sign in to love this cabrero'
+        signInToLove: 'Sign in to save favorites.'
       }
     };
     let currentLang = 'es';
@@ -167,11 +167,9 @@
         statusText = t('paused');
       }
 
-      const love = row.love_count || 0;
-      const heart = '<button class="love-btn" id="loveBtn" title="' + t('signInToLove') + '">🤍</button>';
-      const badge = love > 0 ? '<span class="love-badge" id="loveBadge">♥ ' + love + '</span>' : '<span class="love-badge" id="loveBadge" style="display:none;"></span>';
-
-      let html = '<div class="love-row">' + heart + badge + '</div>';
+      const heart = '<button class="love-btn" id="loveBtn">🤍</button>';
+      let html = '<div class="love-row">' + heart + '</div>';
+      html += '<div class="love-msg" id="loveMsg"></div>';
       html += `<p class="status-line ${statusClass}">${name}: ${statusText}</p>`;
 
       if (row.typical_days && row.typical_days.length) {
@@ -206,13 +204,16 @@
 
       contentEl.innerHTML = html;
 
-      // Heart click: sign-in required
       const loveBtn = document.getElementById('loveBtn');
+      const loveMsg = document.getElementById('loveMsg');
       if (loveBtn && row.cabrero_id) {
         loveBtn.onclick = async () => {
           const { data: { session } } = await client.auth.getSession();
           if (!session || session.user.is_anonymous) {
-            alert(t('signInToLove'));
+            if (loveMsg) {
+              loveMsg.textContent = t('signInToLove');
+              loveMsg.style.display = 'block';
+            }
             return;
           }
           const { data, error } = await client.rpc('toggle_favorite', { p_cabrero_id: row.cabrero_id });
@@ -222,13 +223,7 @@
           }
           const nowFav = !!data;
           loveBtn.textContent = nowFav ? '❤️' : '🤍';
-          const badgeEl = document.getElementById('loveBadge');
-          if (badgeEl) {
-            const current = parseInt((badgeEl.textContent || '').replace(/\D/g, '') || '0', 10);
-            const next = nowFav ? current + 1 : Math.max(0, current - 1);
-            badgeEl.textContent = next > 0 ? '♥ ' + next : '';
-            badgeEl.style.display = next > 0 ? '' : 'none';
-          }
+          if (loveMsg) loveMsg.style.display = 'none';
         };
       }
     }
